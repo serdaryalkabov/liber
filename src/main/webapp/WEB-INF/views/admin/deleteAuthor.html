@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../resources/static/css/admin/editBook.css" th:href="@{/resources/static/css/admin/editBook.css}">
+    <link rel="stylesheet" href="../resources/static/css/admin/grid.css" th:href="@{/resources/static/css/admin/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awtory pozmak | LiberAdmin</title>
+</head>
+
+<body>
+<div class="container">
+
+    <header th:replace="admin/fragments :: header"></header>
+
+    <main>
+        <h1 style="margin-top: 10px;text-align: center;">Awtory pozmak</h1>
+        <div style="display: flex;">
+            <form th:action="@{/admin/authors/delete/{id}(id=${author.getId()})}" th:method="POST" method="POST" th:object="${author}">
+                <p>Awtoryň ady(TKM): <span th:text="${author.getTkmName()}"></span></p>
+                <p>Awtoryň ady(IŇL): <span th:text="${author.getEngName()}"></span></p>
+                <p>Awtoryň ady(RU): <span th:text="${author.getRuName()}"></span></p>
+                <br>
+                <button type="submit" style="background-color:red;">Pozmak</button>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+
+</html>

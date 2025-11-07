@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" media="all" href="../resources/static/css/eng/bookStyle.css" th:href="@{/resources/static/css/eng/bookStyle.css}">
+    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">
+    <title>Document</title>
+</head>
+<body>
+
+<header>
+    <div class="upperside"  th:fragment="header">
+        <div class="logo col-8 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+            <a th:href="@{/tkm}">
+                <img th:src="@{/resources/static/img/tkm/logo.png}" src="../resources/static/img/tkm/logo.png">
+            </a>
+        </div>
+        <div class="search-bar col-md-7 col-lg-7 col-xl-9">
+            <form th:action="@{/tkm/search}" method="POST">
+                <input type="text" name="searchWord" id="search" placeholder="Kitabyň adyny giriziň">
+                <input type="hidden" name="orderF" value="id">
+                <input type="hidden" name="order" value="DESC">
+                <input type="hidden" name="tkm" value="on">
+                <input type="hidden" name="eng" value="on">
+                <input type="hidden" name="ru" value="on">
+                <button type="submit">Gözle</button>
+            </form>
+        </div>
+<!--        <div class="end-section">-->
+<!--            <a onclick="showLogWin()">Girmek</a>-->
+<!--        </div>-->
+        <div class="burger" onclick="showMbMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+    <div class="belowside">
+        <nav>
+            <ul class="subheader-list">
+                <li><a th:href="@{/tkm/language/1}">Türkmençe</a></li>
+                <li><a th:href="@{/tkm/language/2}">Iňlisçe</a></li>
+                <li><a th:href="@{/tkm/language/3}">Rusça</a></li>
+                <li><a th:href="@{/tkm/genre/1}">Fentezi</a></li>
+                <li><a th:href="@{/tkm/genre/2}">Dünýä edebiýaty</a></li>
+                <li class="wOline"><a onclick="showCats()">Başga <img id="menu-arrow"
+                                                                      style="display:inline;height:10px;width: 10px;" th:src="@{/resources/static/img/tkm/icon/arrow-down.png}"
+                                                                      src="../resources/static/img/tkm/icon/arrow-down.png"
+                                                                      alt=""></a>
+                </li>
+                <li class="wOline"><a onclick="showLangs()">
+                    <img style="display:inline;height:22px;width: 22px;margin-bottom: -5.5px;border-radius: 12px;"
+                         th:src="@{/resources/static/img/tkm/icon/turkmen.png}"
+                         src="../resources/static/img/tkm/icon/turkmen.png" alt="">
+                    <img id="menu-arrow2" style="display:inline;height:10px;width: 10px;"
+                         th:src="@{/resources/static/img/tkm/icon/arrow-down.png}"
+                         src="../resources/static/img/tkm/icon/arrow-down.png" alt="">
+                </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <div class="mb-search-bar">
+        <form th:action="@{/tkm/search}" method="POST">
+            <input type="text" placeholder="Gözleg" name="searchWord">
+            <input type="hidden" name="orderF" value="id">
+            <input type="hidden" name="order" value="DESC">
+            <input type="hidden" name="tkm" value="on">
+            <input type="hidden" name="eng" value="on">
+            <input type="hidden" name="ru" value="on">
+            <button type="submit">Gözleg</button>
+        </form>
+    </div>
+</header>
+
+<div th:fragment="langs" id="langs" style="left:603px">
+    <a th:href="@{/eng}"><img th:src="@{/resources/static/img/tkm/icon/great-britain.png}" src="../resources/static/img/tkm/icon/great-britain.png" alt="eng"></a>
+    <a th:href="@{/ru}"><img th:src="@{/resources/static/img/tkm/icon/russian.png}" src="../resources/img/static/tkm/icon/russian.png" alt="rus"></a>
+</div>
+
+
+<div th:fragment="footer">
+    <hr class="beforeFooterHR">
+    <footer>
+        <div class="fwrapper">
+            <div class="flogo">
+                <img src="../resources/static/img/tkm/logo.png" th:src="@{/resources/static/img/tkm/logo.png}" alt="">
+            </div>
+            <div class="row">
+                <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+                    <ul>
+                        <li>Kategoriýalar</li>
+                        <li><a th:href="@{/tkm/language/1}">Türkmençe</a></li>
+                        <li><a th:href="@{/tkm/language/2}">Iňlisçe</a></li>
+                        <li><a th:href="@{/tkm/language/3}">Rusça</a></li>
+                        <li><a th:href="@{/tkm/genre/1}">Fentezi</a></li>
+                        <li><a th:href="@{/tkm/genre/2}">Dünýä edebiýaty</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+                    <ul>
+                        <li>Awtorlar</li>
+                        <li><a th:href="@{/tkm/author/1}">Jorj Oruell</a></li>
+                        <li><a th:href="@{/tkm/author/2}">J. D. Selinjer</a></li>
+                        <li><a th:href="@{/tkm/author/3}">J. K. Rouling</a></li>
+                        <li><a th:href="@{/tkm/author/4}">Jon R. R. Tolkin</a></li>
+                        <li><a th:href="@{/tkm/author/5}">Çarlz Dikkens</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-6">
+                    <article>
+                        <br>
+                        Liber - döwrebap dizaýn talaplaryna laýyk gelýän, üç dilde elýeterli bolan interfeýsli onlaýn kitaphanasadyr. Bu ýerde siz diňe bir türkmen milli eserleri bilen çäklenmän, eýsem meşhur dünýä edebiýatynyň görnükli wekilleri bolan Jorj Oruell, Ernest Hemingueý, Çarlz Dikkens, Jek London ýaly awtorlaryň eserlerini türkmen, iňlis we rus dillerinde, EPUB, PDF ýa-da FB2 formatlarynda ýükläp bilersiňiz.</article>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div style="margin-top:14px;text-align: center;">© Liber. Ähli hukuklar goragly</div>
+    </footer>
+</div>
+
+
+<div th:fragment="login-window" class="login-window" id="login-window">
+    <h2>Girmek</h2>
+    <form action="">
+        <input required name="email" type="email" placeholder="E-Poçta">
+        <input required name="password" type="password" placeholder="Açarsöz">
+        <button type="submit">Gir</button>
+    </form>
+    <article style="text-align: center;margin-top: 4px;">Ýa-da <a style=" color:#0047FA;" href="#">agza boluň</a>
+    </article>
+</div>
+
+<div th:fragment="scripts">
+    <script src="../resources/static/js/script.js}" th:src="@{/resources/static/js/script.js}"></script>
+    <script src="../resources/static/js/custom-option.js}" th:src="@{/resources/static/js/custom-option.js}"></script>
+    <script src="../resources/static/js/validatorEng.js}" th:src="@{/resources/static/js/validatorTm.js}"></script>
+</div>
+
+<div th:fragment="mb-menu" class="mb-menu" id="mb-menu">
+    <ul>
+        <li><a th:href="@{/tkm/language/1}">Türkmençe</a></li>
+        <li><a th:href="@{/tkm/language/2}">Iňlisçe</a></li>
+        <li><a th:href="@{/tkm/language/3}">Rusça</a></li>
+        <li><a th:href="@{/tkm/genre/1}">Fentezi</a></li>
+        <li><a th:href="@{/tkm/genre/2}">Dünýä edebiýaty</a></li>
+        <li><a th:href="@{/tkm/catalogue}">Başga</a></li>
+    </ul>
+    <div class="lang-sec">
+        <a href="#" class="active">
+            <img th:src="@{/resources/static/img/tkm/icon/turkmen.png}" src="../resources/static/img/tkm/icon/turkmen.png" alt="">
+        </a>
+        <a th:href="@{/eng}">
+            <img th:src="@{/resources/static/img/tkm/icon/great-britain.png}" src="../resources/static/img/tkm/icon/great-britain.png" alt="">
+        </a>
+        <a th:href="@{/ru}">
+            <img th:src="@{/resources/static/img/tkm/icon/russian.png}" src="../resources/static/img/tkm/icon/russian.png" alt="">
+        </a>
+    </div>
+</div>
+<div th:fragment="catalogue" class="catalogue row" id="catalogue">
+    <!-- <div class="row"> -->
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Ýönekeý eserler
+            </li>
+            <li><a th:href="@{/tkm/genre/1}">Fentezi</a></li>
+            <li><a th:href="@{/tkm/genre/3}">Detektiw</a></li>
+            <li><a th:href="@{/tkm/genre/4}">Boýewik</a></li>
+            <li><a th:href="@{/tkm/genre/5}">Fantastika</a></li>
+            <li><a th:href="@{/tkm/genre/6}">Söýgi romanlary</a></li>
+            <li><a th:href="@{/tkm/genre/7}">Başdan geçirmeler</a></li>
+        </ul>
+        <!-- </div> -->
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Sport we saglyk
+            </li>
+            <li><a th:href="@{/tkm/genre/13}">Lukmançylyk we saglyk</a></li>
+            <li><a th:href="@{/tkm/genre/14}">Sport</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Çagalar üçin
+            </li>
+            <li><a th:href="@{/tkm/genre/18}">Hekaýa</a></li>
+            <li><a th:href="@{/tkm/genre/19}">Ýetginjekler üçin</a></li>
+            <li><a th:href="@{/tkm/genre/20}">Mekdep kitaplary</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Bilim
+            </li>
+            <li><a th:href="@{/tkm/genre/24}">Ylmy edebiýay</a></li>
+            <li><a th:href="@{/tkm/genre/25}">Ykdysadyýet</a></li>
+            <li><a th:href="@{/tkm/genre/26}">Biznes</a></li>
+            <li><a th:href="@{/tkm/genre/27}">Medeniýet</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Taryh
+            </li>
+            <li><a th:href="@{/tkm/genre/8}">Biografiýa</a></li>
+            <li><a th:href="@{/tkm/genre/9}">Taryhy edebiýaty</a></li>
+            <li><a th:href="@{/tkm/genre/10}">Taryhy fantastika</a></li>
+            <li><a th:href="@{/tkm/genre/11}">Taryhy detektiwler</a></li>
+            <li><a th:href="@{/tkm/genre/12}">Uruş barada</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Psihologiýa
+            </li>
+            <li><a th:href="@{/tkm/genre/15}">Psihologiýa</a></li>
+            <li><a th:href="@{/tkm/genre/16}">Şahsy ösüş</a></li>
+            <li><a th:href="@{/tkm/genre/17}">Din we ruh</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Ene-atalar üçin
+            </li>
+            <li><a th:href="@{/tkm/genre/21}">Çaga terbiýelinişi</a></li>
+            <li><a th:href="@{/tkm/genre/22}">Çaga psihologiýasy</a></li>
+            <li><a th:href="@{/tkm/genre/23}">Çaga saglygy</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Hojalyk
+            </li>
+            <li><a th:href="@{/tkm/genre/28}">Öý hojalygy</a></li>
+            <li><a th:href="@{/tkm/genre/29}">Aşpezlik</a></li>
+            <li><a th:href="@{/tkm/genre/30}">Gyzyklanmalar</a></li>
+            <li><a th:href="@{/tkm/genre/31}">Öý haýwanlary</a></li>
+        </ul>
+    </div>
+</div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../resources/static/css/admin/checkCommentStyle.css" th:href="@{/resources/static/css/admin/checkCommentStyle.css}">
+    <link rel="stylesheet" href="../resources/static/css/admin/grid.css" th:href="@{/resources/static/css/admin/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${'Teswiri barlamak (' + comment.getId() + ') | LiberAdmin'}"></title>
+</head>
+
+<body>
+    <div class="container">
+
+        <header th:replace="admin/fragments :: header"></header>
+
+        <main>
+            <h1 style="margin-top: 10px;text-align: center;"th:text="${'Teswiri barlamak (' + comment.getId() + ')'}"></h1>
+            <h2 style="text-align: center;" th:text="${comment.getId() + ', ' + comment.getFname() + ' ' + comment.getSname() + ', ' + comment.getDt()}">43, Jorj Oruell, 28.07.2023</h2>
+            <div>
+                <h2>Kitaby:</h2>
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ady</th>
+                        <th>Awtory (1)</th>
+                    </tr>
+                    <tr>
+                        <td th:text="${bookDAO.get(comment.getBookid()).getId()}"></td>
+                        <td th:text="${bookDAO.get(comment.getBookid()).getTitle()}"></td>
+                        <td th:text="${authorDAO.get(bookDAO.get(comment.getBookid()).getAuthor1()).getTkmName()}"></td>
+                    </tr>
+                </table>
+                <div class="comment">
+                    <div class="author">
+                        <div class="img">
+                            <img src="data:image/jpeg;base64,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"
+                                alt="">
+                        </div>
+                        <span th:text="${comment.getFname() + ' ' + comment.getSname()}">Jorj Oruell</span>
+                    </div>
+                    <article th:text="${comment.getComm()}">Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit, repellendus quibusdam
+                        aperiam deleniti odit aliquid. Odio suscipit perspiciatis quas repellendus, nemo odit. Aperiam
+                        illo commodi, incidunt voluptate sequi autem provident eius quod voluptatum iusto nam eaque!
+                        Esse illo, molestiae blanditiis deserunt praesentium odio nobis vero itaque ullam temporibus
+                        odit vitae possimus veritatis obcaecati a unde non sit eligendi eum corrupti.</article>
+                </div>
+                <a th:href="@{/admin/comments/delete/{id}(id=${comment.getId()})}" class="delete">
+                    <svg width="26px" height="26px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        stroke="#fff">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
+                        </g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path d="M10 11V17" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                            <path d="M14 11V17" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                            <path d="M4 7H20" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                            <path d="M6 7H12H18V18C18 19.6569 16.6569 21 15 21H9C7.34315 21 6 19.6569 6 18V7Z"
+                                stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                            </path>
+                            <path d="M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5V7H9V5Z" stroke="#fff"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                        </g>
+                    </svg>
+                    Ýok etmek
+                </a>
+                <a th:href="@{/admin/comments/confirmCheck/{id}(id=${comment.getId()})}"class="checked"><svg height="26px" width="26px" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke="#ffffff" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></path>
+                        </g>
+                    </svg>
+                    Barlandy
+                </a>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

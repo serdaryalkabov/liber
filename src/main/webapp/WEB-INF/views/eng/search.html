@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:if="${searchWord != ''}" th:text="${searchWord + ' — search | Liber'}"></title>
+    <title th:if="${searchWord == ''}" th:text="${'Search | Liber'}"></title>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.0/jquery.min.js"></script>
+    <link rel="stylesheet" media="all" href="../resources/static/css/searchStyle.css" th:href="@{/resources/static/css/searchStyle.css}">
+    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div onclick="hideLogWin()" class="dark" id="dark"></div>
+
+<div th:replace="eng/fragments :: catalogue"></div>
+
+<div th:replace="eng/fragments :: langs"></div>
+
+<div th:replace="eng/fragments :: mb-menu"></div>
+
+<div th:replace="eng/fragments :: header"></div>
+<main>
+    <h1 class="title" th:if="${countNumber > 0 && searchWord != ''}" th:text="${searchWord + ' — by search ' + countNumber + ' results found'}">"1984" gözleg boýunça 3 netije tapyldy</h1>
+    <h1 class="title" th:if="${countNumber == 0 && searchWord != ''}" th:text="${searchWord + ' — no results'}">"1984" gözleg boýunça 3 netije tapyldy</h1>
+    <h1 class="title" th:if="${searchWord == '' && countNumber > 0}" th:text="${'By search ' + countNumber + ' results found'}">"1984" gözleg boýunça 3 netije tapyldy</h1>
+    <h1 class="title" th:if="${searchWord == '' && countNumber == 0}" th:text="${'No results'}">"1984" gözleg boýunça 3 netije tapyldy</h1>
+    <form th:action="@{/eng/search}" method="POST" th:method="POST" class="search-form">
+        <input th:value="${searchWord}" placeholder="Book's title" type="text" name="searchWord">
+        <button type="submit">Search</button>
+        <div class="order">
+            Ordering field: &nbsp;
+            <div class="custom-select" style="width:170px;">
+                <select name="orderF" id="orderF">
+                    <option value="title">Title</option>
+
+                    <option th:if="${orderF == 'title'}" th:selected="selected" value="title">Title</option>
+                    <option th:if="${orderF != 'title'}" value="title">Title</option>
+
+                    <option th:if="${orderF == 'id'}" th:selected="selected" value="id">Date of addition</option>
+                    <option th:if="${orderF != 'id'}" value="id">Date of addition</option>
+
+                    <option th:if="${orderF == 'author1'}" th:selected="selected" value="author1">Author</option>
+                    <option th:if="${orderF != 'author1'}" value="author1">Author</option>
+
+                    <option th:if="${orderF == 'year'}" th:selected="selected" value="year">Year of publishing</option>
+                    <option th:if="${orderF != 'year'}" value="year">Year of publishing</option>
+
+                    <option th:if="${orderF == 'publisher'}" th:selected="selected" value="publisher">Publisher</option>
+                    <option th:if="${orderF != 'publisher'}" value="publisher">Publisher</option>
+
+                    <option th:if="${orderF == 'isbn'}" th:selected="selected" value="isbn">ISBN</option>
+                    <option th:if="${orderF != 'isbn'}" value="isbn">ISBN</option>
+
+                    <option th:if="${orderF == 'genre1'}" th:selected="selected" value="genre1">Genre</option>
+                    <option th:if="${orderF != 'genre1'}" value="genre1">Genre</option>
+                </select>
+            </div>
+            &nbsp;
+            <div class="custom-select" style="width: 180px;">
+                <select name="order" id="order">
+                    <option value="ASC">Ascending</option>
+
+                    <option th:if="${order == 'ASC'}" th:selected="selected" value="ASC">Ascending</option>
+                    <option th:if="${order != 'ASC'}" value="ASC">Ascending</option>
+
+                    <option th:if="${order == 'DESC'}" th:selected="selected" value="DESC">Descending</option>
+                    <option th:if="${order != 'DESC'}" value="DESC">Descending</option>
+                </select>
+            </div>
+            <div class="filters">
+
+                <label class="cont">Turkmen
+                    <input th:if="${tkm.equals('on')}" name="tkm" type="checkbox"  checked="checked">
+                    <input th:if="${!tkm.equals('on')}" name="tkm" type="checkbox" >
+                    <span class="checkmark"></span>
+                </label>
+
+                <label class="cont">English
+                    <input th:if="${eng.equals('on')}" name="eng" type="checkbox"  checked="checked">
+                    <input th:if="${!eng.equals('on')}" name="eng" type="checkbox" >
+                    <span class="checkmark"></span>
+                </label>
+
+                <label class="cont">Russian
+                    <input th:if="${ru.equals('on')}" name="ru" type="checkbox"  checked="checked">
+                    <input th:if="${!ru.equals('on')}" name="ru" type="checkbox" >
+                    <span class="checkmark"></span>
+                </label>
+            </div>
+        </div>
+    </form>
+    <div class="results">
+        <div class="book-list row">
+            <div th:each="book : ${books}" class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+
+                <div class="img">
+                    <div style="position: absolute;padding: 6px;">
+                        <div th:if="${book.getEngid() != 0 && book.getEngid() != -1}" class="flag"><a th:href="@{/eng/books/{id}(id=${book.getEngid()})}"><img src="../resources/static/img/tkm/icon/great-britain.png" th:src="@{/resources/static/img/tkm/icon/great-britain.png}" alt=""></a></div>
+                        <div th:if="${book.getRuid() != 0 && book.getRuid() != -1}" class="flag"><a th:href="@{/eng/books/{id}(id=${book.getRuid()})}"><img src="../resources/static/img/tkm/icon/russian.png" th:src="@{/resources/static/img/tkm/icon/russian.png}" alt=""></a></div>
+                    </div>
+                    <a th:href="@{/eng/books/{id}(id=${book.getId()})}">
+                        <img th:src="@{/resources/static/img/{path}(path=${book.getImgpath()})}" alt="">
+                    </a>
+                </div>
+                <div class="desc">
+                    <a th:href="@{/eng/books/{id}(id=${book.getId()})}"><article th:text="${book.getTitle()}" class="title">1984</article></a>
+                    <a th:href="@{/eng/books/{id}(id=${book.getId()})}"><article th:text="${authorDAO.get(book.getAuthor1()).getEngName()}" class="author">Д. Оруэлл</article></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<div th:replace="eng/fragments :: footer"></div>
+<div th:replace="eng/fragments :: scripts"></div>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta http-equiv="X-UA-Compatible" content="IE=edge">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>"1984" - Search | Liber</title>-->
+<!--    <link rel="stylesheet" media="all" href="../resources/static/css/searchStyle.css" th:href="@{/resources/static/css/searchStyle.css}">-->
+<!--    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">-->
+<!--    <link rel="preconnect" href="https://fonts.googleapis.com">-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"-->
+<!--        rel="stylesheet">-->
+<!--</head>-->
+
+<!--<body>-->
+
+<!--    <div onclick="hideLogWin()" class="dark" id="dark"></div>-->
+
+<!--    <div th:replace="eng/fragments :: login-window"></div>-->
+
+<!--    <div th:replace="eng/fragments :: catalogue"></div>-->
+
+<!--    <div th:replace="eng/fragments :: langs"></div>-->
+
+<!--    <div th:replace="eng/fragments :: mb-menu"></div>-->
+
+<!--    <div th:replace="eng/fragments :: header"></div>-->
+<!--    <main>-->
+<!--        <h1 class="title">"1984" gözleg boýunça 3 netije tapyldy</h1>-->
+<!--        <form action="" class="search-form">-->
+<!--            <input value="1984" placeholder="Kitabyň ady" type="text" name="search">-->
+<!--            <button type="submit">Gözle</button>-->
+<!--        </form>-->
+<!--        <div class="results">-->
+<!--            <div class="book-list row">-->
+<!--                <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                    <div class="img">-->
+<!--                        <div style="position: absolute;padding: 6px;">-->
+<!--                            <div class="flag"><img src="img/icon/great-britain.png" alt=""></div>-->
+<!--                            <div class="flag"><img src="img/icon/russian.png" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <img src="img/1984pic.jpg" alt="">-->
+<!--                    </div>-->
+<!--                    <div class="desc">-->
+<!--                        <article class="title">1984</article>-->
+<!--                        <article class="author">Д. Оруэлл</article>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                    <div class="img">-->
+<!--                        <div style="position: absolute;padding: 6px;">-->
+<!--                            <div class="flag"><img src="img/icon/great-britain.png" alt=""></div>-->
+<!--                            <div class="flag"><img src="img/icon/russian.png" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <img src="img/1984pic.jpg" alt="">-->
+<!--                    </div>-->
+<!--                    <div class="desc">-->
+<!--                        <article class="title">1984</article>-->
+<!--                        <article class="author">Д. Оруэлл</article>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                    <div class="img">-->
+<!--                        <div style="position: absolute;padding: 6px;">-->
+<!--                            <div class="flag"><img src="img/icon/great-britain.png" alt=""></div>-->
+<!--                            <div class="flag"><img src="img/icon/russian.png" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <img src="img/1984pic.jpg" alt="">-->
+<!--                    </div>-->
+<!--                    <div class="desc">-->
+<!--                        <article class="title">1984</article>-->
+<!--                        <article class="author">Д. Оруэлл</article>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                    <div class="img">-->
+<!--                        <div style="position: absolute;padding: 6px;">-->
+<!--                            <div class="flag"><img src="img/icon/great-britain.png" alt=""></div>-->
+<!--                            <div class="flag"><img src="img/icon/russian.png" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <img src="img/1984pic.jpg" alt="">-->
+<!--                    </div>-->
+<!--                    <div class="desc">-->
+<!--                        <article class="title">1984</article>-->
+<!--                        <article class="author">Д. Оруэлл</article>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                    <div class="img">-->
+<!--                        <div style="position: absolute;padding: 6px;">-->
+<!--                            <div class="flag"><img src="img/icon/great-britain.png" alt=""></div>-->
+<!--                            <div class="flag"><img src="img/icon/russian.png" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <img src="img/1984pic.jpg" alt="">-->
+<!--                    </div>-->
+<!--                    <div class="desc">-->
+<!--                        <article class="title">1984</article>-->
+<!--                        <article class="author">Д. Оруэлл</article>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                    <div class="img">-->
+<!--                        <div style="position: absolute;padding: 6px;">-->
+<!--                            <div class="flag"><img src="img/icon/great-britain.png" alt=""></div>-->
+<!--                            <div class="flag"><img src="img/icon/russian.png" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <img src="img/1984pic.jpg" alt="">-->
+<!--                    </div>-->
+<!--                    <div class="desc">-->
+<!--                        <article class="title">1984</article>-->
+<!--                        <article class="author">Д. Оруэлл</article>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                    <div class="img">-->
+<!--                        <div style="position: absolute;padding: 6px;">-->
+<!--                            <div class="flag"><img src="img/icon/great-britain.png" alt=""></div>-->
+<!--                            <div class="flag"><img src="img/icon/russian.png" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <img src="img/1984pic.jpg" alt="">-->
+<!--                    </div>-->
+<!--                    <div class="desc">-->
+<!--                        <article class="title">1984</article>-->
+<!--                        <article class="author">Д. Оруэлл</article>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                    <div class="img">-->
+<!--                        <div style="position: absolute;padding: 6px;">-->
+<!--                            <div class="flag"><img src="img/icon/great-britain.png" alt=""></div>-->
+<!--                            <div class="flag"><img src="img/icon/russian.png" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <img src="img/1984pic.jpg" alt="">-->
+<!--                    </div>-->
+<!--                    <div class="desc">-->
+<!--                        <article class="title">1984</article>-->
+<!--                        <article class="author">Д. Оруэлл</article>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </main>-->
+<!--    <div th:replace="eng/fragments :: footer"></div>-->
+<!--    <div th:replace="eng/fragments :: scripts"></div>-->
+<!--</body>-->
+
+<!--</html>-->

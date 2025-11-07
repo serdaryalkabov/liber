@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../resources/static/css/admin/style.css" th:href="@{/resources/static/css/admin/style.css}">
+    <link rel="stylesheet" href="../resources/static/css/admin/grid.css" th:href="@{/resources/static/css/admin/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baş sahypa | LiberAdmin</title>
+</head>
+
+<body>
+    <div class="container">
+
+        <header th:replace="admin/fragments :: header"></header>
+
+        <main>
+            <div class="section">
+                <h2>Ulanyjylaryň arasynda iň meşhur kitaplar</h2>
+                <div class="books">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ady</th>
+                            <th>Awtory</th>
+                            <th>Goşulan senesi</th>
+                        </tr>
+                        <tr>
+                            <td>43</td>
+                            <td>1984</td>
+                            <td>Jorj Oruell</td>
+                            <td>28.07.2023</td>
+                        </tr>
+                        <tr>
+                            <td>26</td>
+                            <td>Atomic Habits</td>
+                            <td>Jeýms Klier</td>
+                            <td>25.05.2023</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="section">
+                <h2>Iň aktiw ulanyjylar</h2>
+                <div class="books">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ady</th>
+                            <th>Familiýasy</th>
+                            <th>E-Poçta</th>
+                            <th>Döredilen senesi</th>
+                        </tr>
+                        <tr>
+                            <td>25</td>
+                            <td>Serdar</td>
+                            <td>Ýalkabow</td>
+                            <td>yalkabovserdar07@gmail.com</td>
+                            <td>28.07.2023</td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td>Joe</td>
+                            <td>Biden</td>
+                            <td>potus@wh.gov</td>
+                            <td>25.05.2023</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

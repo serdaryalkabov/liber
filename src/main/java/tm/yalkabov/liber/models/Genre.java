@@ -1,0 +1,57 @@
+package tm.yalkabov.liber.models;
+
+public class Genre {
+    private int id;
+    private String tkmName;
+    private String engName;
+    private String ruName;
+
+    @Override
+    public String toString() {
+        return "Genre{" +
+                "tkmName='" + tkmName + '\'' +
+                ", engName='" + engName + '\'' +
+                ", ruName='" + ruName + '\'' +
+                '}';
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getTkmName() {
+        return tkmName;
+    }
+
+    public void setTkmName(String tkmName) {
+        this.tkmName = tkmName;
+    }
+
+    public String getEngName() {
+        return engName;
+    }
+
+    public void setEngName(String engName) {
+        this.engName = engName;
+    }
+
+    public String getRuName() {
+        return ruName;
+    }
+
+    public void setRuName(String ruName) {
+        this.ruName = ruName;
+    }
+
+    public Genre(String tkmName, String engName, String ruName) {
+        this.tkmName = tkmName;
+        this.engName = engName;
+        this.ruName = ruName;
+    }
+
+    public Genre() {}
+}

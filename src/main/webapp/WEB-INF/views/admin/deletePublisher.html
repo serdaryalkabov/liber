@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../resources/static/css/admin/editBook.css" th:href="@{/resources/static/css/admin/editBook.css}">
+    <link rel="stylesheet" href="../resources/static/css/admin/grid.css" th:href="@{/resources/static/css/admin/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neşir gullugy pozmak | LiberAdmin</title>
+</head>
+
+<body>
+<div class="container">
+
+    <header th:replace="admin/fragments :: header"></header>
+
+    <main>
+        <h1 style="margin-top: 10px;text-align: center;">Neşir gullugy pozmak</h1>
+        <div style="display: flex;">
+            <form th:action="@{/admin/publishers/delete/{id}(id=${publisher.getId()})}" th:method="POST" method="POST" th:object="${publisher}">
+                <p>Neşir gullugyň ady: <span th:text="${publisher.getName()}"></span></p>
+                <br>
+                <button type="submit" style="background-color:red;">Pozmak</button>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+
+</html>

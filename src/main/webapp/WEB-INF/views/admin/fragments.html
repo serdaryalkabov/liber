@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+
+<header th:fragment="header">
+    <div class="logo">
+        <img src="../resources/static/img/admin/logo.png" th:src="@{/resources/static/img/admin/logo.png}" alt="">
+    </div>
+    <div class="menu">
+        <ul>
+            <li><a th:href="@{/admin}">Baş sahypa</a></li>
+            <li><a th:href="@{/admin/books}">Kitaplar</a></li>
+            <li><a th:href="@{/admin/authors}">Awtorlar</a></li>
+            <li><a th:href="@{/admin/genrs}">Žanrlar</a></li>
+            <li><a th:href="@{/admin/publishers}">Neşir gulluklar</a></li>
+            <li><a th:href="@{/admin/comments}">Teswirler</a></li>
+            <li><a th:href="@{/tkm}">Çykmak</a></li>
+        </ul>
+    </div>
+</header>
+</body>
+</html>

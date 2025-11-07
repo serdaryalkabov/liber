@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../resources/static/css/admin/style.css" th:href="@{/resources/static/css/admin/style.css}">
+    <link rel="stylesheet" href="../resources/static/css/admin/grid.css" th:href="@{/resources/static/css/admin/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gözleg - Teswirler | LiberAdmin</title>
+</head>
+
+<body>
+<div class="container">
+
+    <header th:replace="admin/fragments :: header"></header>
+
+    <main>
+        <div class="section">
+            <form th:action="@{/admin/comments/search}" th:method="POST" method="POST">
+                <input type="text" name="searchWord" placeholder="Gözleg" th:value="${searchWord}">
+                <button type="submit">Gözle</button>
+                <div class="searchF">
+                    <label for="searchF">Gözleg:</label>
+                    <select name="searchF" id="searchF">
+                        <option th:if="${searchF != 'fname'}" value="fname">Awtoryň ady</option>
+                        <option th:if="${searchF == 'fname'}" th:selected="selected" value="fname">Awtoryň ady</option>
+
+                        <option th:if="${searchF != 'sname'}" value="sname">Awtoryň familiýasy</option>
+                        <option th:if="${searchF == 'sname'}" th:selected="selected" value="sname">Awtoryň familiýasy</option>
+
+                        <option th:if="${searchF != 'email'}" value="email">Awtoryň e-poçtasy</option>
+                        <option th:if="${searchF == 'email'}" th:selected="selected" value="email">Awtoryň e-poçtasy</option>
+
+                        <option th:if="${searchF != 'bookid'}" value="bookid">ID (kitap)</option>
+                        <option th:if="${searchF == 'bookid'}" th:selected="selected" value="bookid">ID (kitap)</option>
+
+                        <option th:if="${searchF != 'dt'}" value="dt">Goşulan senesi</option>
+                        <option th:if="${searchF == 'dt'}" th:selected="selected" value="dt">Goşulan senesi</option>
+
+                        <option th:if="${searchF != 'dt'}" value="id">ID</option>
+                        <option th:if="${searchF == 'dt'}" th:selected="selected" value="id">ID</option>
+                    </select>
+                    boýunça
+                </div>
+                <div class="ord">
+                    <label for="orderF">Tertibi:</label>
+                    <select name="orderF" id="orderF">
+                        <option th:if="${orderF != 'id'}" value="id">ID</option>
+                        <option th:if="${orderF == 'id'}" th:selected="selected" value="id">ID</option>
+
+                        <option th:if="${orderF != 'dt'}" value="dt">Goşulan senesi</option>
+                        <option th:if="${orderF == 'dt'}" th:selected="selected" value="dt">Goşulan senesi</option>
+
+                        <option th:if="${orderF != 'fname'}" value="fname">Awtoryň ady</option>
+                        <option th:if="${orderF == 'fname'}" th:selected="selected" value="fname">Awtoryň ady</option>
+
+                        <option th:if="${orderF != 'sname'}" value="sname">Awtoryň familiýasy</option>
+                        <option th:if="${orderF == 'sname'}" th:selected="selected" value="sname">Awtoryň familiýasy</option>
+
+                        <option th:if="${orderF != 'email'}" value="email">Awtoryň e-poçtasy</option>
+                        <option th:if="${orderF == 'email'}" th:selected="selected" value="email">Awtoryň e-poçtasy</option>
+
+                        <option th:if="${orderF != 'bookid'}" value="bookid">ID (kitap)</option>
+                        <option th:if="${orderF == 'bookid'}" th:selected="selected" value="bookid">ID (kitap)</option>
+                    </select>
+                    <select name="order" id="order">
+                        <option th:if="${order != 'ASC'}" value="ASC">Artýan tertipde</option>
+                        <option th:if="${order == 'ASC'}" th:selected="selected" value="ASC">Artýan tertipde</option>
+                        <option th:if="${order != 'DESC'}" value="DESC">Kemelýän tertipde</option>
+                        <option th:if="${order == 'DESC'}" th:selected="selected" value="DESC">Kemelýän tertipde</option>
+                    </select>
+                </div>
+                <div class="checked">
+                    <select name="checked" id="checked">
+                        <option th:if="${checked == 'n'}" th:selected="selected" value="n">Barlanmadyklaryň</option>
+                        <option th:if="${checked != 'n'}" value="n">Barlanmadyklaryň</option>
+
+                        <option th:if="${checked == 'y'}" th:selected="selected" value="y">Barlananlaryň</option>
+                        <option th:if="${checked != 'y'}" value="y">Barlananlaryň</option>
+                    </select>
+                    arasynda
+                </div>
+            </form>
+        </div>
+        <h1 style="margin: 10px 0;" th:text="${'Gözleg boýunça ' + countNumber + ' sany netije'}"></h1>
+        <div class="section">
+            <div class="books">
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>ID (kitap)</th>
+                        <th>Awtoryň ady</th>
+                        <th>Familiýasy</th>
+                        <th>E-Poçtasy</th>
+                        <th>Goşulan senesi</th>
+                    </tr>
+                    <tr th:each="comment : ${comments}">
+                        <td>
+                            <span th:if="${checked == 'n'}" th:text="${comment.getId()}"></span>
+                            <a th:if="${checked == 'y'}" th:href="@{/admin/comments/{id}(id=${comment.getId()})}" th:text="${comment.getId()}"></a>
+                        </td>
+                        <td><a th:href="@{/tkm/books/{bookid}(bookid=${comment.getBookid()})}" th:text="${comment.getBookid()}"></a></td>
+                        <td th:text="${comment.getFname()}"></td>
+                        <td th:text="${comment.getSname()}"></td>
+                        <td th:text="${comment.getEmail()}"></td>
+                        <td th:text="${comment.getDt()}"></td>
+                        <td><a th:href="@{/admin/comments/delete/{id}(id=${comment.getId()})}"><svg width="30px" height="64px" viewBox="0 0 24 24" fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg" stroke="#ff0000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
+                            </g>
+                            <g id="SVGRepo_iconCarrier">
+                                <path d="M10 11V17" stroke="#ff0000" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                                <path d="M14 11V17" stroke="#ff0000" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                                <path d="M4 7H20" stroke="#ff0000" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                                <path
+                                        d="M6 7H12H18V18C18 19.6569 16.6569 21 15 21H9C7.34315 21 6 19.6569 6 18V7Z"
+                                        stroke="#ff0000" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"></path>
+                                <path d="M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5V7H9V5Z"
+                                      stroke="#ff0000" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                            </g>
+                        </svg></a></td>
+                        <td th:if="${checked == 'n'}">
+                            <a th:href="@{/admin/comments/check/{id}(id=${comment.getId()})}">
+                                <svg width="30px" height="64px" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="none"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill="#0000ff" fill-rule="evenodd" d="M3 10a7 7 0 019.307-6.611 1 1 0 00.658-1.889 9 9 0 105.98 7.501 1 1 0 00-1.988.22A7 7 0 113 10zm14.75-5.338a1 1 0 00-1.5-1.324l-6.435 7.28-3.183-2.593a1 1 0 00-1.264 1.55l3.929 3.2a1 1 0 001.38-.113l7.072-8z"></path> </g></svg>
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+
+</html>

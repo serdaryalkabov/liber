@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../resources/static/css/admin/style.css" th:href="@{/resources/static/css/admin/style.css}">
+    <link rel="stylesheet" href="../resources/static/css/admin/grid.css" th:href="@{/resources/static/css/admin/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gözleg - Kitaplar | LiberAdmin</title>
+</head>
+
+<body>
+<div class="container">
+
+    <header th:replace="admin/fragments :: header"></header>
+
+    <main>
+        <div class="section">
+            <form th:action="@{/admin/books/search}" th:method="POST" method="POST">
+                <input type="text" name="searchWord" placeholder="Gözleg" th:value="${searchWord}">
+                <button type="submit">Gözle</button>
+                <div class="searchF">
+                    <label for="searchF">Gözleg:</label>
+                    <select name="searchF" id="searchF">
+                        <option th:if="${orderF != 'title'}" value="fname">Ady</option>
+                        <option th:if="${orderF == 'title'}" th:selected="selected" value="title">Ady</option>
+                        <option th:if="${orderF != 'id'}" value="id">ID</option>
+                        <option th:if="${orderF == 'id'}" th:selected="selected" value="id">ID</option>
+
+                        <option th:if="${orderF != 'dt'}" value="dt">Goşulan senesi</option>
+                        <option th:if="${orderF == 'dt'}" th:selected="selected" value="dt">Goşulan senesi</option>
+
+
+                        <option th:if="${orderF != 'year'}" value="sname">Ýyly</option>
+                        <option th:if="${orderF == 'year'}" th:selected="selected" value="sname">Ýyly</option>
+
+                        <option th:if="${orderF != 'isbn'}" value="email">ISBN</option>
+                        <option th:if="${orderF == 'isbn'}" th:selected="selected" value="email">ISBN</option>
+                    </select>
+                    boýunça
+                </div>
+                <div class="ord">
+                    <label for="orderF">Tertibi:</label>
+                    <select name="orderF" id="orderF">
+                        <option th:if="${orderF != 'id'}" value="id">ID</option>
+                        <option th:if="${orderF == 'id'}" th:selected="selected" value="id">ID</option>
+
+                        <option th:if="${orderF != 'dt'}" value="dt">Goşulan senesi</option>
+                        <option th:if="${orderF == 'dt'}" th:selected="selected" value="dt">Goşulan senesi</option>
+
+                        <option th:if="${orderF != 'title'}" value="fname">Ady</option>
+                        <option th:if="${orderF == 'title'}" th:selected="selected" value="title">Ady</option>
+
+                        <option th:if="${orderF != 'year'}" value="sname">Ýyly</option>
+                        <option th:if="${orderF == 'year'}" th:selected="selected" value="sname">Ýyly</option>
+
+                        <option th:if="${orderF != 'isbn'}" value="email">ISBN</option>
+                        <option th:if="${orderF == 'isbn'}" th:selected="selected" value="email">ISBN</option>
+                    </select>
+                    <select name="order" id="order">
+                        <option th:if="${order != 'ASC'}" value="ASC">Artýan tertipde</option>
+                        <option th:if="${order == 'ASC'}" th:selected="selected" value="ASC">Artýan tertipde</option>
+                        <option th:if="${order != 'DESC'}" value="DESC">Kemelýän tertipde</option>
+                        <option th:if="${order == 'DESC'}" th:selected="selected" value="DESC">Kemelýän tertipde</option>
+                    </select>
+                    <div class="filters">
+                        <div>
+                            <label>Türkmençe</label>
+                            <input th:if="${tkm=='on'}" type="checkbox" checked="checked" name="tkm">
+                            <input th:if="${tkm!='on'}" type="checkbox" name="tkm">
+                        </div>
+                        <div>
+                            <label>Iňlisçe</label>
+                            <input th:if="${eng=='on'}" type="checkbox" checked="checked" name="eng">
+                            <input th:if="${eng!='on'}" type="checkbox" name="eng">
+                        </div>
+                        <div>
+                            <label>Rusça</label>
+                            <input th:if="${ru=='on'}" type="checkbox" checked="checked" name="ru">
+                            <input th:if="${ru!='on'}" type="checkbox" name="ru">
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <h1 style="margin: 10px 0;" th:text="${'Gözleg boýunça ' + countNumber + ' sany netije'}"></h1>
+        <div class="section">
+            <div class="books">
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ady</th>
+                        <th>A(1)</th>
+                        <th>A(2)</th>
+                        <th>A(3)</th>
+
+                        <th>Ž(1)</th>
+                        <th>Ž(2)</th>
+                        <th>Ž(3)</th>
+
+                        <th>Ýyly</th>
+                        <th>ISBN</th>
+                    </tr>
+                    <tr th:each="book : ${books}">
+                        <td>
+                            <a th:href="@{/tkm/books/{id}(id=${book.getId()})}" th:text="${book.getId()}"></a>
+                        </td>
+                        <td th:text="${book.getTitle()}">1984</td>
+                        <td th:text="${book.getAuthor1()}">Jorj Oruell</td>
+                        <td th:text="${book.getAuthor2()}">Jorj Oruell</td>
+                        <td th:text="${book.getAuthor3()}">Jorj Oruell</td>
+                        <td th:text="${book.getGenre1()}">Jorj Oruell</td>
+                        <td th:text="${book.getGenre2()}">Jorj Oruell</td>
+                        <td th:text="${book.getGenre3()}">Jorj Oruell</td>
+                        <td th:text="${book.getYear()}">28.07.2023</td>
+                        <td th:text="${book.getIsbn()}">28.07.2023</td>
+                        <td><a th:href="@{/admin/books/delete/{id}(id=${book.getId()})}"><svg width="30px" height="64px" viewBox="0 0 24 24" fill="none"
+                                                                                                    xmlns="http://www.w3.org/2000/svg" stroke="#ff0000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
+                            </g>
+                            <g id="SVGRepo_iconCarrier">
+                                <path d="M10 11V17" stroke="#ff0000" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                                <path d="M14 11V17" stroke="#ff0000" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                                <path d="M4 7H20" stroke="#ff0000" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                                <path
+                                        d="M6 7H12H18V18C18 19.6569 16.6569 21 15 21H9C7.34315 21 6 19.6569 6 18V7Z"
+                                        stroke="#ff0000" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"></path>
+                                <path d="M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5V7H9V5Z"
+                                      stroke="#ff0000" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                            </g>
+                        </svg></a></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" media="all" href="../resources/static/css/eng/bookStyle.css" th:href="@{/resources/static/css/eng/bookStyle.css}">
+    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">
+    <title>Document</title>
+</head>
+<body>
+
+<header>
+    <div class="upperside"  th:fragment="header">
+        <div class="logo col-8 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+            <a th:href="@{/ru}">
+                <img th:src="@{/resources/static/img/tkm/logo.png}" src="../resources/static/img/tkm/logo.png">
+            </a>
+        </div>
+        <div class="search-bar col-md-7 col-lg-7 col-xl-9">
+            <form th:action="@{/ru/search}" method="POST">
+                <input type="text" name="searchWord" id="search" placeholder="Введите имя книги">
+                <input type="hidden" name="orderF" value="id">
+                <input type="hidden" name="order" value="DESC">
+                <input type="hidden" name="tkm" value="on">
+                <input type="hidden" name="eng" value="on">
+                <input type="hidden" name="ru" value="on">
+                <button type="submit">Поиск</button>
+            </form>
+        </div>
+        <!--        <div class="end-section">-->
+        <!--            <a onclick="showLogWin()">Girmek</a>-->
+        <!--        </div>-->
+        <div class="burger" onclick="showMbMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+    <div class="belowside">
+        <nav>
+            <ul class="subheader-list">
+                <li><a th:href="@{/ru/language/1}">На туркменском</a></li>
+                <li><a th:href="@{/ru/language/2}">На английском</a></li>
+                <li><a th:href="@{/ru/language/3}">На русском</a></li>
+                <li><a th:href="@{/ru/genre/1}">Фэнтези</a></li>
+                <li><a th:href="@{/ru/genre/2}">Мировая литература</a></li>
+                <li class="wOline"><a onclick="showCats()">Другое <img id="menu-arrow"
+                                                                      style="display:inline;height:10px;width: 10px;" th:src="@{/resources/static/img/tkm/icon/arrow-down.png}"
+                                                                      src="../resources/static/img/tkm/icon/arrow-down.png"
+                                                                      alt=""></a>
+                </li>
+                <li class="wOline"><a onclick="showLangs()">
+                    <img style="display:inline;height:22px;width: 22px;margin-bottom: -5.5px;border-radius: 12px;"
+                         th:src="@{/resources/static/img/tkm/icon/russian.png}"
+                         src="../resources/static/img/tkm/icon/russian.png" alt="">
+                    <img id="menu-arrow2" style="display:inline;height:10px;width: 10px;"
+                         th:src="@{/resources/static/img/tkm/icon/arrow-down.png}"
+                         src="../resources/static/img/tkm/icon/arrow-down.png" alt="">
+                </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <div class="mb-search-bar">
+        <form th:action="@{/ru/search}" method="POST">
+            <input type="text" placeholder="Введите имя книги" name="searchWord">
+            <input type="hidden" name="orderF" value="id">
+            <input type="hidden" name="order" value="DESC">
+            <input type="hidden" name="tkm" value="on">
+            <input type="hidden" name="eng" value="on">
+            <input type="hidden" name="ru" value="on">
+            <button type="submit">Поиск</button>
+        </form>
+    </div>
+</header>
+
+<div th:fragment="langs" id="langs" style="left:840px">
+    <a th:href="@{/tkm}"><img th:src="@{/resources/static/img/tkm/icon/turkmen.png}" src="../resources/img/static/tkm/icon/turkmen.png" alt="rus"></a>
+    <a th:href="@{/eng}"><img th:src="@{/resources/static/img/tkm/icon/great-britain.png}" src="../resources/static/img/tkm/icon/great-britain.png" alt="eng"></a>
+</div>
+
+
+<div th:fragment="footer">
+    <hr class="beforeFooterHR">
+    <footer>
+        <div class="fwrapper">
+            <div class="flogo">
+                <img src="../resources/static/img/tkm/logo.png" th:src="@{/resources/static/img/tkm/logo.png}" alt="">
+            </div>
+            <div class="row">
+                <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+                    <ul>
+                        <li>Категории</li>
+                        <li><a th:href="@{/ru/language/1}">На туркменском</a></li>
+                        <li><a th:href="@{/ru/language/2}">На английском</a></li>
+                        <li><a th:href="@{/ru/language/3}">На русском</a></li>
+                        <li><a th:href="@{/ru/genre/1}">Фэнтези</a></li>
+                        <li><a th:href="@{/ru/genre/2}">Мировая литература</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+                    <ul>
+                        <li>Авторы</li>
+                        <li><a th:href="@{/ru/author/1}">Джордж Оруэлл</a></li>
+                        <li><a th:href="@{/ru/author/2}">Дж. Д. Сэлинджер</a></li>
+                        <li><a th:href="@{/ru/author/3}">Дж. K. Роулинг</a></li>
+                        <li><a th:href="@{/ru/author/4}">Джон Р. Р. Толкин</a></li>
+                        <li><a th:href="@{/ru/author/5}">Чарльз Диккенс</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-6">
+                    <article>
+                        <br>
+                        Liber - это онлайн библиотека с интерфейсом которая соответсвует стандартам современного дизайна доступная на трёх языках. Здесь вы сможете скачать не только туркменские национальные произведения, но и известные произведения таких выдающихся представителей мировой литературы как Джордж Оруэлл, Эрнест Хемингуэй, Чарльз Диккенс, Джек Лондон и других на туркменском, английском или русском языках в формате EPUB, PDF или FB2.</article>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div style="margin-top:14px;text-align: center;">© Liber. Все права защищены</div>
+    </footer>
+</div>
+
+
+<!--<div th:fragment="login-window" class="login-window" id="login-window">-->
+<!--    <h2>Girmek</h2>-->
+<!--    <form action="">-->
+<!--        <input required name="email" type="email" placeholder="E-Poçta">-->
+<!--        <input required name="password" type="password" placeholder="Açarsöz">-->
+<!--        <button type="submit">Gir</button>-->
+<!--    </form>-->
+<!--    <article style="text-align: center;margin-top: 4px;">Ýa-da <a style=" color:#0047FA;" href="#">agza boluň</a>-->
+<!--    </article>-->
+<!--</div>-->
+
+<div th:fragment="scripts">
+    <script src="../resources/static/js/script.js}" th:src="@{/resources/static/js/script.js}"></script>
+    <script src="../resources/static/js/custom-option.js}" th:src="@{/resources/static/js/custom-option.js}"></script>
+    <script src="../resources/static/js/validatorEng.js}" th:src="@{/resources/static/js/validatorTm.js}"></script>
+</div>
+
+<div th:fragment="mb-menu" class="mb-menu" id="mb-menu">
+    <ul>
+        <li><a th:href="@{/ru/language/1}">На туркменском</a></li>
+        <li><a th:href="@{/ru/language/2}">На английском</a></li>
+        <li><a th:href="@{/ru/language/3}">На русском</a></li>
+        <li><a th:href="@{/ru/genre/1}">Фэнтези</a></li>
+        <li><a th:href="@{/ru/genre/2}">Мировая литература</a></li>
+        <li><a th:href="@{/ru/catalogue}">Другое</a></li>
+    </ul>
+    <div class="lang-sec">
+        <a th:href="@{/tkm}">
+            <img th:src="@{/resources/static/img/tkm/icon/turkmen.png}" src="../resources/static/img/tkm/icon/turkmen.png" alt="">
+        </a>
+        <a th:href="@{/eng}">
+            <img th:src="@{/resources/static/img/tkm/icon/great-britain.png}" src="../resources/static/img/tkm/icon/great-britain.png" alt="">
+        </a>
+        <a href="#" class="active">
+            <img th:src="@{/resources/static/img/tkm/icon/russian.png}" src="../resources/static/img/tkm/icon/russian.png" alt="">
+        </a>
+    </div>
+</div>
+<div th:fragment="catalogue" class="catalogue row" id="catalogue">
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Простые
+            </li>
+            <li><a th:href="@{/ru/genre/1}">Фэнтези</a></li>
+            <li><a th:href="@{/ru/genre/3}">Детектив</a></li>
+            <li><a th:href="@{/ru/genre/4}">Боевик</a></li>
+            <li><a th:href="@{/ru/genre/5}">Фантастика</a></li>
+            <li><a th:href="@{/ru/genre/6}">Любовный романы</a></li>
+            <li><a th:href="@{/ru/genre/7}">Приключения</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Спорт и здоровье
+            </li>
+            <li><a th:href="@{/ru/genre/13}">Медицина и здоровье</a></li>
+            <li><a th:href="@{/ru/genre/14}">Спорт</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Для детей
+            </li>
+            <li><a th:href="@{/ru/genre/18}">Сказки</a></li>
+            <li><a th:href="@{/ru/genre/19}">Для подростков</a></li>
+            <li><a th:href="@{/ru/genre/20}">Школьные книги</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Образование
+            </li>
+            <li><a th:href="@{/ru/genre/24}">Научная литература</a></li>
+            <li><a th:href="@{/ru/genre/25}">Экономика</a></li>
+            <li><a th:href="@{/ru/genre/26}">Бизнес</a></li>
+            <li><a th:href="@{/ru/genre/27}">Культура</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>История
+            </li>
+            <li><a th:href="@{/ru/genre/8}">Биография</a></li>
+            <li><a th:href="@{/ru/genre/9}">Историческая литература</a></li>
+            <li><a th:href="@{/ru/genre/10}">Историческая фантастика</a></li>
+            <li><a th:href="@{/ru/genre/11}">Исторический детектив</a></li>
+            <li><a th:href="@{/ru/genre/12}">Про войну</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Психология
+            </li>
+            <li><a th:href="@{/ru/genre/15}">Психология</a></li>
+            <li><a th:href="@{/ru/genre/16}">Саморазвитие</a></li>
+            <li><a th:href="@{/ru/genre/17}">Религия и дух</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Для родителей
+            </li>
+            <li><a th:href="@{/ru/genre/21}">Воспитание детей</a></li>
+            <li><a th:href="@{/ru/genre/22}">Детская психология</a></li>
+            <li><a th:href="@{/ru/genre/23}">Здоровье детей</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Хозяйство
+            </li>
+            <li><a th:href="@{/ru/genre/28}">Дом</a></li>
+            <li><a th:href="@{/ru/genre/29}">Кулинария</a></li>
+            <li><a th:href="@{/ru/genre/30}">Хобби</a></li>
+            <li><a th:href="@{/ru/genre/31}">Домашние животные</a></li>
+        </ul>
+    </div>
+</div>
+
+
+
+</body>
+</html>
+
+
+<!--<!doctype html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport"-->
+<!--          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">-->
+<!--    <meta http-equiv="X-UA-Compatible" content="ie=edge">-->
+<!--    <link rel="stylesheet" media="all" href="../resources/static/css/eng/bookStyle.css" th:href="@{/resources/static/css/eng/bookStyle.css}">-->
+<!--    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">-->
+<!--    <title>Document</title>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<header>-->
+<!--    <div class="upperside"  th:fragment="header">-->
+<!--        <div class="logo col-8 col-sm-4 col-md-3 col-lg-3 col-xl-2">-->
+<!--            <img th:src="@{/resources/static/img/ru/logo.png}" src="../resources/static/img/ru/logo.png">-->
+<!--        </div>-->
+<!--        <div class="search-bar col-md-7 col-lg-7 col-xl-9">-->
+<!--            <form action="">-->
+<!--                <input type="text" name="search" id="search" placeholder="Введите имя книги">-->
+<!--                <button type="submit">Найти</button>-->
+<!--            </form>-->
+<!--        </div>-->
+<!--&lt;!&ndash;        <div class="end-section">&ndash;&gt;-->
+<!--&lt;!&ndash;            <a onclick="showLogWin()">Войти</a>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--        <div class="burger" onclick="showMbMenu()">-->
+<!--            <div></div>-->
+<!--            <div></div>-->
+<!--            <div></div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="belowside">-->
+<!--        <nav>-->
+<!--            <ul class="subheader-list">-->
+<!--                <li><a href="">Новинки</a></li>-->
+<!--                <li><a href="">Популярные</a></li>-->
+<!--                <li><a href="">На туркменском</a></li>-->
+<!--                <li><a href="">На английском</a></li>-->
+<!--                <li><a href="">На русском</a></li>-->
+<!--                <li class="wOline"><a onclick="showCats()">Другое <img id="menu-arrow"-->
+<!--                                                                      style="display:inline;height:10px;width: 10px;" th:src="@{/resources/static/img/ru/icon/arrow-down.png}"-->
+<!--                                                                      src="../resources/static/img/ru/icon/arrow-down.png"-->
+<!--                                                                      alt=""></a>-->
+<!--                </li>-->
+<!--                <li class="wOline"><a onclick="showLangs()">-->
+<!--                    <img style="display:inline;height:22px;width: 22px;margin-bottom: -5.5px;border-radius: 12px;"-->
+<!--                         th:src="@{/resources/static/img/ru/icon/russian.png}"-->
+<!--                         src="../resources/static/img/ru/icon/russian.png" alt="">-->
+<!--                    <img id="menu-arrow2" style="display:inline;height:10px;width: 10px;"-->
+<!--                         th:src="@{/resources/static/img/ru/icon/arrow-down.png}"-->
+<!--                         src="../resources/static/img/ru/icon/arrow-down.png" alt="">-->
+<!--                </a>-->
+<!--                </li>-->
+<!--            </ul>-->
+<!--        </nav>-->
+<!--    </div>-->
+<!--    <div class="mb-search-bar">-->
+<!--        <form action="">-->
+<!--            <input type="text" placeholder="Поиск">-->
+<!--            <button type="submit">Найти</button>-->
+<!--        </form>-->
+<!--    </div>-->
+<!--</header>-->
+
+<!--<div th:fragment="langs" id="langs" style="left:773px">-->
+<!--    <a href="#tkm"><img th:src="@{/resources/static/img/ru/icon/turkmen.png}" src="../resources/static/img/ru/icon/turkmen.png" alt="eng"></a>-->
+<!--    <a href="#eng"><img th:src="@{/resources/static/img/ru/icon/great-britain.png}" src="../resources/img/static/ru/icon/great-britain.png" alt="eng"></a>-->
+<!--</div>-->
+
+
+
+<!--<div th:fragment="footer">-->
+<!--    <hr class="beforeFooterHR">-->
+<!--    <footer>-->
+<!--        <div class="fwrapper">-->
+<!--            <div class="flogo">-->
+<!--                <img src="../resources/static/img/ru/logo.png" th:src="@{/resources/static/img/ru/logo.png}" alt="">-->
+<!--            </div>-->
+<!--            <div class="row">-->
+<!--                <div class="col-6 col-sm-6 col-md-4 col-lg-3">-->
+<!--                    <ul>-->
+<!--                        <li>Категории</li>-->
+<!--                        <li><a href="">Научная литература</a></li>-->
+<!--                        <li><a href="">Фантастика</a></li>-->
+<!--                        <li><a href="">Любовные романы</a></li>-->
+<!--                        <li><a href="">Приключения</a></li>-->
+<!--                        <li><a href="">Бизнес</a></li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+<!--                <div class="col-6 col-sm-6 col-md-4 col-lg-3">-->
+<!--                    <ul>-->
+<!--                        <li>Категории</li>-->
+<!--                        <li><a href="">Научная литература</a></li>-->
+<!--                        <li><a href="">Фантастика</a></li>-->
+<!--                        <li><a href="">Любовные романы</a></li>-->
+<!--                        <li><a href="">Приключения</a></li>-->
+<!--                        <li><a href="">Бизнес</a></li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+<!--                <div class="col-12 col-sm-6 col-md-4 col-lg-6">-->
+<!--                    <article>-->
+<!--                        <br>-->
+<!--                        Liber - это онлайн библиотека с интерфейсом которая соответсвует стандартам современного дизайна доступная на трёх языках. Здесь вы сможете скачать не только туркменские национальные произведения, но и известные произведения таких выдающихся представителей мировой литературы как Джордж Оруэлл, Эрнест Хемингуэй, Чарльз Диккенс, Джек Лондон и других на туркменском, английском или русском языках в формате EPUB, PDF или FB2.-->
+<!--                    </article>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <hr>-->
+<!--        <div style="margin-top:14px;text-align: center;">© Liber. Все права защищены</div>-->
+<!--    </footer>-->
+<!--</div>-->
+
+
+<!--<div th:fragment="login-window" class="login-window" id="login-window">-->
+<!--    <h2>Войти</h2>-->
+<!--    <form action="">-->
+<!--        <input required name="email" type="email" placeholder="Электронная почта">-->
+<!--        <input required name="password" type="password" placeholder="Парол">-->
+<!--        <button type="submit">Войти</button>-->
+<!--    </form>-->
+<!--    <article style="text-align: center;margin-top: 4px;">Или <a style=" color:#0047FA;" href="#">зарегистрируйтесь</a>-->
+<!--    </article>-->
+<!--</div>-->
+
+<!--<div th:fragment="scripts">-->
+<!--    <script src="../resources/static/js/script.js}" th:src="@{/resources/static/js/script.js}"></script>-->
+<!--    <script src="../resources/static/js/custom-option.js}" th:src="@{/resources/static/js/custom-option.js}"></script>-->
+<!--    <script src="../resources/static/js/validatorEng.js}" th:src="@{/resources/static/js/validatorRu.js}"></script>-->
+<!--</div>-->
+
+<!--<div th:fragment="mb-menu" class="mb-menu" id="mb-menu">-->
+<!--    <ul>-->
+<!--        <li><a href="">Новинки</a></li>-->
+<!--        <li><a href="">Популярные</a></li>-->
+<!--        <li><a href="">На туркменском</a></li>-->
+<!--        <li><a href="">На английском</a></li>-->
+<!--        <li><a href="">На русском</a></li>-->
+<!--        <li><a href="#">Другое</a></li>-->
+<!--    </ul>-->
+<!--    <div class="lang-sec">-->
+<!--        <a href="#tm">-->
+<!--            <img th:src="@{/resources/static/img/eng/icon/turkmen.png}" src="../resources/static/img/eng/icon/turkmen.png" alt="">-->
+<!--        </a>-->
+<!--        <a href="#eng">-->
+<!--            <img th:src="@{/resources/static/img/eng/icon/great-britain.png}" src="../resources/static/img/eng/icon/great-britain.png" alt="">-->
+<!--        </a>-->
+<!--        <a href="#rus" class="active">-->
+<!--            <img th:src="@{/resources/static/img/eng/icon/russian.png}" src="../resources/static/img/eng/icon/russian.png" alt="">-->
+<!--        </a>-->
+<!--    </div>-->
+<!--</div>-->
+<!--<div th:fragment="catalogue" class="catalogue row" id="catalogue">-->
+<!--    &lt;!&ndash; <div class="row"> &ndash;&gt;-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Простые-->
+<!--            </li>-->
+<!--            <li><a href="#">Фэнтези</a></li>-->
+<!--            <li><a href="#">Детектив</a></li>-->
+<!--            <li><a href="#">Боевик</a></li>-->
+<!--            <li><a href="#">Фантастика</a></li>-->
+<!--            <li><a href="#">Любовные романы</a></li>-->
+<!--            <li><a href="#">Приключения</a></li>-->
+<!--        </ul>-->
+<!--        &lt;!&ndash; </div> &ndash;&gt;-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Спорт и здоровье-->
+<!--            </li>-->
+<!--            <li><a href="#">Медицина и здоровье</a></li>-->
+<!--            <li><a href="#">Спорт</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Для детей-->
+<!--            </li>-->
+<!--            <li><a href="#">Иностранные</a></li>-->
+<!--            <li><a href="#">Сказки</a></li>-->
+<!--            <li><a href="#">Книги</a></li>-->
+<!--            <li><a href="#">Для подростков</a></li>-->
+<!--            <li><a href="#">Школьные книги</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Образование-->
+<!--            </li>-->
+<!--            <li><a href="#">Научная литература</a></li>-->
+<!--            <li><a href="#">Образовательные книги</a></li>-->
+<!--            <li><a href="#">Экономика</a></li>-->
+<!--            <li><a href="#">Бизнес</a></li>-->
+<!--            <li><a href="#">Культура</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>История-->
+<!--            </li>-->
+<!--            <li><a href="#">Биографии</a></li>-->
+<!--            <li><a href="#">Историческая литература</a></li>-->
+<!--            <li><a href="#">Историческая фантастика</a></li>-->
+<!--            <li><a href="#">Исторический детектив</a></li>-->
+<!--            <li><a href="#">Про войну</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Психология-->
+<!--            </li>-->
+<!--            <li><a href="#">Психолог. книги</a></li>-->
+<!--            <li><a href="#">Саморазвитие</a></li>-->
+<!--            <li><a href="#">Религия и дух</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Для родителей-->
+<!--            </li>-->
+<!--            <li><a href="#">Воспитание детей</a></li>-->
+<!--            <li><a href="#">Детская психология</a></li>-->
+<!--            <li><a href="#">Здоровье детей</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Хозяйство-->
+<!--            </li>-->
+<!--            <li><a href="#">Дом</a></li>-->
+<!--            <li><a href="#">Кулинария</a></li>-->
+<!--            <li><a href="#">Хобби</a></li>-->
+<!--            <li><a href="#">Домашние животные</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--</div>-->
+
+
+
+
+<!--</body>-->
+<!--</html>-->

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Liber</title>
+    <link rel="stylesheet" media="all" href="../resources/static/css/style.css" th:href="@{/resources/static/css/style.css}">
+    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+<div onclick="hideLogWin()" class="dark" id="dark"></div>
+
+<div th:replace="eng/fragments :: catalogue"></div>
+
+<div th:replace="eng/fragments :: langs"></div>
+
+<div th:replace="eng/fragments :: mb-menu"></div>
+
+<div th:replace="eng/fragments :: header"></div>
+<main>
+    <div class="slide-ads">
+        <div class="books-ads">
+            <div th:each="adBook : ${adBooks}" class="ad-book">
+                <a th:href="@{/eng/books/{id}(id=${adBook.getId()})}">
+                    <div class="img">
+                        <img th:src="@{/resources/static/img/{path}(path=${adBook.getImgpath()})}">
+                    </div>
+                    <div class="desc">
+                        <article th:text="${adBook.getTitle()}">Harry Potter and The Philisopher's Stone</article>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div id="homepage-slider" class="st-slider">
+            <input type="radio" hidden class="cs_anchor radio" name="slider" id="slide1" />
+            <input type="radio" hidden class="cs_anchor radio" name="slider" id="slide2" />
+            <input type="radio" hidden class="cs_anchor radio" name="slider" id="slide3" />
+            <input type="radio" hidden class="cs_anchor radio" name="slider" id="play1" checked="" />
+
+            <div class="images">
+                <div class="images-inner">
+                    <div class="image-slide">
+                        <div class="image"><img th:src="@{/resources/static/img/tkm/liber_ad.png}" alt=""></div>
+                    </div>
+                    <div class="image-slide">
+                        <div class="image"><img th:src="@{/resources/static/img/tkm/liber_ad.png}" alt=""></div>
+                    </div>
+                    <div class="image-slide">
+                        <div class="image"><img th:src="@{/resources/static/img/tkm/liber_ad.png}" alt=""></div>
+                    </div>
+                    <div class="image-slide">
+                        <div class="image"><img src="img/fourth.jpg" alt=""></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="main-part">
+        <div class="book-cat">
+            <hr>
+            <h2>Mostly downloaded</h2>
+            <div class="book-list row">
+                <div th:each="book : ${mdBooks}" class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+
+                    <div class="img">
+                        <div style="position: absolute;padding: 6px;">
+                            <div th:if="${book.getEngid() != 0 && book.getEngid() != -1}" class="flag"><a th:href="@{/eng/books/{id}(id=${book.getEngid()})}"><img src="../resources/static/img/tkm/icon/great-britain.png" th:src="@{/resources/static/img/tkm/icon/great-britain.png}" alt=""></a></div>
+                            <div th:if="${book.getRuid() != 0 && book.getRuid() != -1}" class="flag"><a th:href="@{/eng/books/{id}(id=${book.getRuid()})}"><img src="../resources/static/img/tkm/icon/russian.png" th:src="@{/resources/static/img/tkm/icon/russian.png}" alt=""></a></div>
+                        </div>
+                        <a th:href="@{/eng/books/{id}(id=${book.getId()})}">
+                            <img th:src="@{/resources/static/img/{path}(path=${book.getImgpath()})}" alt="">
+                        </a>
+                    </div>
+                    <div class="desc">
+                        <a th:href="@{/eng/books/{id}(id=${book.getId()})}"><article th:text="${book.getTitle()}" class="title">1984</article></a>
+                        <a th:href="@{/eng/books/{id}(id=${book.getId()})}"><article th:text="${authorDAO.get(book.getAuthor1()).getEngName()}" class="author">Д. Оруэлл</article></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="book-cat">
+            <hr>
+            <h2>New books</h2>
+            <div class="book-list row">
+                <div th:each="book : ${newBooks}" class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+
+                    <div class="img">
+                        <div style="position: absolute;padding: 6px;">
+                            <div th:if="${book.getEngid() != 0 && book.getEngid() != -1}" class="flag"><a th:href="@{/eng/books/{id}(id=${book.getEngid()})}"><img src="../resources/static/img/tkm/icon/great-britain.png" th:src="@{/resources/static/img/tkm/icon/great-britain.png}" alt=""></a></div>
+                            <div th:if="${book.getRuid() != 0 && book.getRuid() != -1}" class="flag"><a th:href="@{/eng/books/{id}(id=${book.getRuid()})}"><img src="../resources/static/img/tkm/icon/russian.png" th:src="@{/resources/static/img/tkm/icon/russian.png}" alt=""></a></div>
+                        </div>
+                        <a th:href="@{/eng/books/{id}(id=${book.getId()})}">
+                            <img th:src="@{/resources/static/img/{path}(path=${book.getImgpath()})}" alt="">
+                        </a>
+                    </div>
+                    <div class="desc">
+                        <a th:href="@{/eng/books/{id}(id=${book.getId()})}"><article th:text="${book.getTitle()}" class="title">1984</article></a>
+                        <a th:href="@{/eng/books/{id}(id=${book.getId()})}"><article th:text="${authorDAO.get(book.getAuthor1()).getEngName()}" class="author">Д. Оруэлл</article></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="book-cat">
+            <hr>
+            <h2>In foreign languages</h2>
+            <div class="book-list row">
+                <div th:each="book : ${fBooks}" class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+
+                    <div class="img">
+                        <div style="position: absolute;padding: 6px;">
+                            <div th:if="${book.getEngid() != 0 && book.getEngid() != -1}" class="flag"><a th:href="@{/eng/books/{id}(id=${book.getEngid()})}"><img src="../resources/static/img/tkm/icon/great-britain.png" th:src="@{/resources/static/img/tkm/icon/great-britain.png}" alt=""></a></div>
+                            <div th:if="${book.getRuid() != 0 && book.getRuid() != -1}" class="flag"><a th:href="@{/eng/books/{id}(id=${book.getRuid()})}"><img src="../resources/static/img/tkm/icon/russian.png" th:src="@{/resources/static/img/tkm/icon/russian.png}" alt=""></a></div>
+                        </div>
+                        <a th:href="@{/eng/books/{id}(id=${book.getId()})}">
+                            <img th:src="@{/resources/static/img/{path}(path=${book.getImgpath()})}" alt="">
+                        </a>
+                    </div>
+                    <div class="desc">
+                        <a th:href="@{/eng/books/{id}(id=${book.getId()})}"><article th:text="${book.getTitle()}" class="title">1984</article></a>
+                        <a th:href="@{/eng/books/{id}(id=${book.getId()})}"><article th:text="${authorDAO.get(book.getAuthor1()).getEngName()}" class="author">Д. Оруэлл</article></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+<div th:replace="eng/fragments :: footer"></div>
+<div th:replace="eng/fragments :: scripts"></div>
+</body>
+
+</html>
+
+
+
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta http-equiv="X-UA-Compatible" content="IE=edge">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>Home | Liber</title>-->
+<!--    <link rel="stylesheet" media="all" href="../resources/static/css/style.css" th:href="@{/resources/static/css/style.css}">-->
+<!--    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">-->
+<!--    <link rel="preconnect" href="https://fonts.googleapis.com">-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"-->
+<!--        rel="stylesheet">-->
+<!--</head>-->
+
+<!--<body>-->
+<!--    <div onclick="hideLogWin()" class="dark" id="dark"></div>-->
+
+<!--    <div th:replace="eng/fragments :: login-window"></div>-->
+
+<!--    <div th:replace="eng/fragments :: catalogue"></div>-->
+
+<!--    <div th:replace="eng/fragments :: langs"></div>-->
+
+<!--    <div th:replace="eng/fragments :: mb-menu"></div>-->
+
+<!--    <div th:replace="eng/fragments :: header"></div>-->
+<!--    <main>-->
+<!--        <div class="slide-ads">-->
+<!--            <div class="books-ads">-->
+<!--                <div class="ad-book">-->
+<!--                    <a href="#">-->
+<!--                        <div class="img">-->
+<!--                            <img src="img/harryp.jpg">-->
+<!--                        </div>-->
+<!--                        <div class="desc">-->
+<!--                            <article>Harry Potter and The Philisopher's Stone</article>-->
+<!--                        </div>-->
+<!--                    </a>-->
+<!--                </div>-->
+<!--                <div class="ad-book">-->
+<!--                    <a href="#">-->
+<!--                        <div class="img">-->
+<!--                            <img src="img/thecatcher.png">-->
+<!--                        </div>-->
+<!--                        <div class="desc">-->
+<!--                            <article>The Catcher in the Rye</article>-->
+<!--                        </div>-->
+<!--                    </a>-->
+<!--                </div>-->
+<!--                <div class="ad-book">-->
+<!--                    <a href="#">-->
+<!--                        <div class="img">-->
+<!--                            <img src="img/harryp.jpg">-->
+<!--                        </div>-->
+<!--                        <div class="desc">-->
+<!--                            <article>Harry Potter and The Philisopher's Stone</article>-->
+<!--                        </div>-->
+<!--                    </a>-->
+<!--                </div>-->
+<!--                <div class="ad-book">-->
+<!--                    <a href="#">-->
+<!--                        <div class="img">-->
+<!--                            <img src="img/harryp.jpg">-->
+<!--                        </div>-->
+<!--                        <div class="desc">-->
+<!--                            <article>Harry Potter and The Philisopher's Stone</article>-->
+<!--                        </div>-->
+<!--                    </a>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div id="homepage-slider" class="st-slider">-->
+<!--                <input type="radio" hidden class="cs_anchor radio" name="slider" id="slide1" />-->
+<!--                <input type="radio" hidden class="cs_anchor radio" name="slider" id="slide2" />-->
+<!--                <input type="radio" hidden class="cs_anchor radio" name="slider" id="slide3" />-->
+<!--                <input type="radio" hidden class="cs_anchor radio" name="slider" id="play1" checked="" />-->
+
+<!--                <div class="images">-->
+<!--                    <div class="images-inner">-->
+<!--                        <div class="image-slide">-->
+<!--                            <div class="image"><img src="img/first.jpg" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <div class="image-slide">-->
+<!--                            <div class="image"><img src="img/second.jpg" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <div class="image-slide">-->
+<!--                            <div class="image"><img src="img/third.jpg" alt=""></div>-->
+<!--                        </div>-->
+<!--                        <div class="image-slide">-->
+<!--                            <div class="image"><img src="img/fourth.jpg" alt=""></div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        &lt;!&ndash; <div class="slide-ads slide-ads2">-->
+<!--                <div id="homepage-slider" class="st-slider">-->
+<!--                    <input type="radio" hidden class="cs_anchor radio" name="slider" id="slide1" />-->
+<!--                    <input type="radio" hidden class="cs_anchor radio" name="slider" id="slide2" />-->
+<!--                    <input type="radio" hidden class="cs_anchor radio" name="slider" id="slide3" />-->
+<!--                    <input type="radio" hidden class="cs_anchor radio" name="slider" id="play1" checked="" />-->
+
+<!--                    <div class="images">-->
+<!--                        <div class="images-inner">-->
+<!--                            <div class="image-slide">-->
+<!--                                <div class="image"><img src="img/first.jpg" alt=""></div>-->
+<!--                            </div>-->
+<!--                            <div class="image-slide">-->
+<!--                                <div class="image"><img src="img/second.jpg" alt=""></div>-->
+<!--                            </div>-->
+<!--                            <div class="image-slide">-->
+<!--                                <div class="image"><img src="img/third.jpg" alt=""></div>-->
+<!--                            </div>-->
+<!--                            <div class="image-slide">-->
+<!--                                <div class="image"><img src="img/fourth.jpg" alt=""></div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div> &ndash;&gt;-->
+<!--        <div class="main-part">-->
+<!--            <div class="book-cat">-->
+<!--                <hr>-->
+<!--                <h2>Hödürlenýär</h2>-->
+<!--                <div class="book-list row">-->
+<!--                    <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                        <div class="img">-->
+<!--                            <div style="position: absolute;padding: 6px;">-->
+<!--                                <div class="flag"><img src="img/icon/great-britain.png" alt=""></div>-->
+<!--                                <div class="flag"><img src="img/icon/russian.png" alt=""></div>-->
+<!--                                <div class="flag"><img src="img/icon/turkmen.png" alt=""></div>-->
+<!--                            </div>-->
+<!--                            <img src="img/harryp.jpg" alt="">-->
+<!--                        </div>-->
+<!--                        <div class="desc">-->
+<!--                            <article class="title">Harry Potter and The Sorcerer's Stone</article>-->
+<!--                            <article class="author">J.K. Rowling</article>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="book-cat">-->
+<!--                <hr>-->
+<!--                <h2>Hödürlenýär</h2>-->
+<!--                <div class="book-list row">-->
+<!--                    <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                        <div class="img">-->
+<!--                            <div style="position: absolute;padding: 6px;">-->
+<!--                                <div class="flag"><img src="img/icon/great-britain.png" alt=""></div>-->
+<!--                                <div class="flag"><img src="img/icon/russian.png" alt=""></div>-->
+<!--                            </div>-->
+<!--                            <img src="img/1984pic.jpg" alt="">-->
+<!--                        </div>-->
+<!--                        <div class="desc">-->
+<!--                            <article class="title">1984</article>-->
+<!--                            <article class="author">Д. Оруэлл</article>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="book-cat">-->
+<!--                <hr>-->
+<!--                <h2>Hödürlenýär</h2>-->
+<!--                <div class="book-list row">-->
+<!--                    <div class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">-->
+<!--                        <div class="img">-->
+<!--                            <img src="img/harryp.jpg" alt="">-->
+<!--                        </div>-->
+<!--                        <div class="desc">-->
+<!--                            <article class="title">Harry Potter and The Sorcerer's Stone</article>-->
+<!--                            <article class="author">J.K. Rowling</article>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--    </main>-->
+<!--    <div th:replace="eng/fragments :: footer"></div>-->
+<!--    <div th:replace="eng/fragments :: scripts"></div>-->
+<!--</body>-->
+
+<!--</html>-->

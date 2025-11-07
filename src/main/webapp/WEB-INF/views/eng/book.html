@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tkm" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--    <title>1984, Дж. Оруэлл | Liber</title>-->
+    <title th:text="${book.getTitle() + ', ' + authorDAO.get(book.getAuthor1()).getEngName() + ' | Liber'}"></title>
+    <link rel="stylesheet" media="all" href="../resources/static/css/bookStyle.css" th:href="@{/resources/static/css/bookStyle.css}">
+    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div onclick="hideDwWin()" class="dark" id="dark"></div>
+
+<div th:replace="eng/fragments :: catalogue"></div>
+
+<div th:replace="eng/fragments :: langs"></div>
+
+<div th:replace="eng/fragments :: mb-menu"></div>
+
+<div class="download-window" id="download-window">
+    <h2>Choose the format</h2>
+    <div>
+        <form method="POST" th:method="POST" th:action="@{/download/{id}(id=${book.getId()})}">
+            <div class="custom-select" style="width:250px;">
+                <select name="format" required>
+                    <option value="">Format</option>
+                    <option th:if="${!book.getPdfpath().isEmpty()}" value="pdf">PDF</option>
+                    <option th:if="${!book.getEpubpath().isEmpty()}" value="epub">EPUB</option>
+                    <option th:if="${!book.getFb2path().isEmpty()}" value="fb2">FB2</option>
+                </select>
+            </div>
+            <button type="submit">Download</button>
+        </form>
+    </div>
+</div>
+
+<header th:replace="eng/fragments :: header">
+</header>
+
+<main><div th:if="${success == 'y'}" class="success-message">Your comment was successfully added to the list. It will be added to the page after the moderator checks it.</div>
+    <div class="path">
+        <a th:href="@{/eng}" class="notActive">Home page</a>&nbsp; / &nbsp;
+        <a th:if="${book.getTkmid == -1}" th:href="@{/eng/language/1}" class="notActive">Turkmen</a>
+        <a th:if="${book.getEngid == -1}" th:href="@{/eng/language/2}" class="notActive">English</a>
+        <a th:if="${book.getRuid ==  -1}" th:href="@{/eng/language/3}" class="notActive">Russian</a> &nbsp;/ &nbsp;
+        <a th:href="@{/eng/genre/{id}(id=${book.getGenre1()})}" class="notActive" th:text="${genreDAO.get(book.getGenre1()).getEngName()}"></a>&nbsp; / &nbsp;<a
+            href="#">1984</a>
+        <div class="row cmn-info">
+            <div class="coverimg col-11 col-sm-10 col-md-5 col-lg-4 col-xl-3">
+                <div style="position: absolute;padding: 6px;">
+                    <div th:if="${book.getEngid() != 0 && book.getEngid() != -1}" class="flag"><a th:href="@{/eng/book/{id}(id=${book.getEngid()})}"><img src="../resources/static/img/tkm/icon/great-britain.png" th:src="@{/resources/static/img/tkm/icon/great-britain.png}" alt=""></a></div>
+                    <div th:if="${book.getRuid() != 0 && book.getRuid() != -1}" class="flag"><a th:href="@{/eng/book/{id}(id=${book.getRuid()})}"><img src="../resources/static/img/tkm/icon/russian.png" th:src="@{/resources/static/img/tkm/icon/russian.png}" alt=""></a></div>
+                </div>
+                <img th:src="@{/resources/static/img/{path}(path=${book.getImgpath()})}" alt="">
+            </div>
+            <div class="txt-info col-11 col-sm-10 col-md-7 col-lg-8 col-xl-9">
+                <h1 class="title" th:text="${book.getTitle() + ', ' + authorDAO.get(book.getAuthor1()).getEngName() }"></h1>
+                <div class="moreinfo">
+                    <div>
+                        <article>
+                            <span class="property">Title: &nbsp;</span>
+                            <span th:text="${book.getTitle()}"></span>
+                        </article>
+                    </div>
+                    <div>
+                        <article>
+                            <span class="property">Author: &nbsp;</span>
+                            <span>
+                                <a target="_blank" th:text="${authorDAO.get(book.getAuthor1()).getEngName()}" th:href="@{/eng/author/{id}(id=${book.getAuthor1()})}"></a>
+                                <a target="_blank" th:if="${book.getAuthor2() != 0}" href="@{/eng/author/{id}(id=${book.getAuthor2()})}" th:text="${', ' + authorDAO.get(book.getAuthor2())}"></a>
+                                <a target="_blank" th:if="${book.getAuthor3() != 0}" href="@{/eng/author/{id}(id=${book.getAuthor3()})}" th:text="${', ' + authorDAO.get(book.getAuthor3())}"></a>
+                            </span>
+                        </article>
+                    </div>
+                    <div>
+                        <article>
+                            <span class="property">Publisher: &nbsp;</span>
+                            <span>
+                                <a target="_blank" th:href="@{/eng/publisher/{id}(id=${book.getPublisher()})}" th:text="${publisherDAO.get(book.getPublisher()).getName()}"></a>
+                            </span>
+                        </article>
+                    </div>
+                    <div>
+                        <article>
+                            <span class="property">Year of publishing: &nbsp;</span>
+                            <span th:text="${book.getYear()}"></span>
+                        </article>
+                    </div>
+                    <div>
+                        <article>
+                            <span class="property">Genre: &nbsp;</span>
+                            <span>
+                                <a target="_blank" th:text="${genreDAO.get(book.getGenre1()).getEngName()}" th:href="@{/eng/genre/{id}(id=${book.getGenre1()})}">Zanr 1</a>
+                                <a target="_blank" th:if="${book.getGenre2() != 0}" th:text="${genreDAO.get(book.getGenre2()).getEngName()}" th:href="@{/emg/genre/{id}(id=${book.getGenre2()})}">Zanr 2</a>
+                                <a target="_blank" th:if="${book.getGenre3() != 0}" th:text="${genreDAO.get(book.getGenre3()).getEngName()}" th:href="@{/eng/genre/{id}(id=${book.getGenre3()})}">Zanr 3</a>
+                            </span>
+                        </article>
+                    </div>
+                    <div>
+                        <article>
+                            <span class="property">ISBN: &nbsp;</span>
+                            <span th:text="${book.getIsbn()}"></span>
+                        </article>
+                    </div>
+                    <div>
+                        <article>
+                                <span class="property">
+                                    <svg style="margin-bottom: -3px;margin-left: -4px;" width="20px" height="18px"
+                                         viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
+                                        </g>
+                                        <g id="SVGRepo_iconCarrier">
+                                            <g id="Interface / Download">
+                                                <path id="Vector" d="M6 21H18M12 3V17M12 17L17 12M12 17L7 12"
+                                                      stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"></path>
+                                            </g>
+                                        </g>
+                                    </svg><span th:text="${book.getDownloads()}"></span>&nbsp;</span>
+                            <span>downloads</span>
+                        </article>
+                    </div>
+                </div>
+                <div class="add-to-cart">
+                    <a onclick="showDwWin()">
+                        Download
+                        <svg style="margin-bottom: -3px;" width="20px" height="20px" viewBox="0 0 24 24" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <path
+                                        d="M20 15V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18L4 15M8 11L12 15M12 15L16 11M12 15V3"
+                                        stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                </path>
+                            </g>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="annotation">
+        <h2>Brief annotation</h2>
+        <article th:text="${book.getEngannotation()}">
+            &nbsp;&nbsp;&nbsp;&nbsp;Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae modi labore,
+            quo in
+            reprehenderit
+            aliquam velit. Explicabo excepturi, molestiae, optio placeat necessitatibus quae officiis natus earum ea
+            nam, repellendus est fuga dolorem? Sapiente aliquid aspernatur nobis voluptates minus delectus nemo eius
+            rem amet! Incidunt nihil maiores perferendis quaerat repellendus perspiciatis!<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque a animi culpa
+            aspernatur magni officia
+            magnam nihil qui quo quas. Ratione reiciendis expedita praesentium consequatur, voluptates in sunt
+            provident dolore deleniti obcaecati debitis non delectus doloribus adipisci aspernatur inventore
+            perspiciatis minus quos placeat? Eveniet maiores ad accusantium itaque quaerat? Eos culpa amet magni,
+            accusantium doloremque quod officia iste vel odit, quas, tempora vitae provident! Vel quo, molestiae
+            culpa ab itaque odio excepturi, eum libero quasi facere sapiente possimus harum a.
+        </article>
+    </div>
+    <hr>
+    <div class="similar-books">
+        <div class="book-list row">
+            <div th:each="similarBook : ${similarBooks}" class="book col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+
+                <div class="img">
+                    <div style="position: absolute;padding: 6px;">
+                        <div th:if="${similarBook.getEngid() != 0 && similarBook.getEngid() != -1}" class="flag"><a th:href="@{/eng/books/{id}(id=${similarBook.getEngid()})}"><img src="../resources/static/img/tkm/icon/great-britain.png" th:src="@{/resources/static/img/tkm/icon/great-britain.png}" alt=""></a></div>
+                        <div th:if="${similarBook.getRuid() != 0 && similarBook.getRuid() != -1}" class="flag"><a th:href="@{/eng/books/{id}(id=${similarBook.getRuid()})}"><img src="../resources/static/img/tkm/icon/russian.png" th:src="@{/resources/static/img/tkm/icon/russian.png}" alt=""></a></div>
+                    </div>
+                    <a th:href="@{/eng/books/{id}(id=${similarBook.getId()})}">
+                        <img th:src="@{/resources/static/img/{path}(path=${similarBook.getImgpath()})}" alt="">
+                    </a>
+                </div>
+                <div class="desc">
+                    <a th:href="@{/eng/books/{id}(id=${similarBook.getId()})}"><article th:text="${similarBook.getTitle()}" class="title">1984</article></a>
+                    <a th:href="@{/eng/books/{id}(id=${similarBook.getId()})}"><article th:text="${authorDAO.get(similarBook.getAuthor1()).getEngName()}" class="author">Д. Оруэлл</article></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="comments">
+        <h2>Comments</h2>
+        <div class="add-comm">
+            <div class="logged">
+                <div class="comm-form">
+                    <form th:action="@{/addComment}" th:method="POST" method="POST">
+                        <input type="hidden" name="bookid" th:value="${book.getId()}">
+                        <input type="hidden" name="lang" th:value="${lang}">
+                        <input type="text" name="fname" placeholder="First name">
+                        <input type="text" name="sname" placeholder="Surname">
+                        <input type="email" name="email" placeholder="E-Mail">
+                        <input type="password" id="pw" name="pw" placeholder="Password">
+                        <input type="password" id="pw2" name="pw2" placeholder="Repeat password">
+                        <textarea required name="comm" cols="30" rows="6" placeholder="Comment..."></textarea>
+                        <article id="messages" style="color:red;"></article>
+                        <button id="button" type="submit">
+                            Submit<svg style="margin-bottom: -3px;" width="17px" height="17px" viewBox="0 0 24 24"
+                                      fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <g id="Arrow / Arrow_Up_LG">
+                                    <path id="Vector" d="M12 3L7 8M12 3L17 8M12 3V21" stroke="#fff"
+                                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </g>
+                            </g>
+                        </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <!-- <div class="notLogged">
+                <article>Kommentariýa ýazmak üçin <a href="#">hasaba giriň</a></article>
+            </div> -->
+        </div>
+        <div class="comm-sec">
+            <div th:each="comment : ${comments}" class="comm">
+                <div class="profile-info">
+                    <div class="gradient">
+                        <div class="img">
+                            <img src="../resources/static/img/tkm/icon/user.png" th:src="@{/resources/static/img/tkm/icon/user.png}" alt="">
+                        </div>
+                    </div>
+                    <div th:text="${comment.getFname() + ' ' + comment.getSname()}" style="padding: 0 8px;"></div>
+                </div>
+                <div class="comm-text">
+                    <article th:text="${comment.getComm()}"></article>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<div th:replace="eng/fragments :: footer"></div>
+<div th:replace="eng/fragments :: scripts"></div>
+</body>
+
+</html>

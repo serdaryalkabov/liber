@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../resources/static/css/admin/editBook.css" th:href="@{/resources/static/css/admin/editBook.css}">
+    <link rel="stylesheet" href="../resources/static/css/admin/grid.css" th:href="@{/resources/static/css/admin/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Žanry üýtgetmek | LiberAdmin</title>
+</head>
+
+<body>
+<div class="container">
+
+    <header th:replace="admin/fragments :: header"></header>
+
+    <main>
+        <h1 style="margin-top: 10px;text-align: center;">Žanry üýtgetmek</h1>
+        <div style="display: flex;">
+            <form th:action="@{/admin/genres/edit/{id}(id=${genre.getId()})}" th:method="POST" method="POST" th:object="${genre}">
+                <input th:field="*{tkmName}" type="text" placeholder="Žanryň ady (Türkmençe)">
+                <input th:field="*{engName}" type="text" placeholder="Žanryň ady (Iňlisçe)">
+                <input th:field="*{ruName}" type="text" placeholder="Žanryň ady (Rusça)">
+                <button type="submit">Ugrat</button>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+
+</html>

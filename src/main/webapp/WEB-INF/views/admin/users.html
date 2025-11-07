@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../resources/static/css/admin/style.css" th:href="@{/resources/static/css/admin/style.css}">
+    <link rel="stylesheet" href="../resources/static/css/admin/grid.css" th:href="@{/resources/static/css/admin/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ulanyjylar | LiberAdmin</title>
+</head>
+
+<body>
+    <div class="container">
+
+        <header th:replace="admin/fragments :: header"></header>
+
+        <main>
+            <div class="section">
+                <form action="">
+                    <input type="text" name="search" placeholder="Gözleg">
+                    <button type="submit">Gözle</button>
+                    <div class="ord">
+                        <label for="field">Tertibi:</label>
+                        <select name="field" id="field">
+                            <option value="1">ID</option>
+                            <option value="2">Ady</option>
+                            <option value="3">Familiýasy</option>
+                            <option value="4">E-Poçta</option>
+                            <option value="5">Goşulan senesi</option>
+                        </select>
+                        <select name="order" id="order">
+                            <option value="1">Artýan tertipde</option>
+                            <option value="2">Kemelýän teripde</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <h1 style="margin: 10px 0;">Ulanyjylar</h1>
+            <div class="section">
+                <div class="books">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ady</th>
+                            <th>Familiýasy</th>
+                            <th>E-Poçta</th>
+                            <th>Goşulan senesi</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Serdar</td>
+                            <td>Ýalkabow</td>
+                            <td>yalkabovserdar07@gmail.com</td>
+                            <td>28.07.2023</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Joe</td>
+                            <td>Biden</td>
+                            <td>potus@wh.gov</td>
+                            <td>25.05.2021</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

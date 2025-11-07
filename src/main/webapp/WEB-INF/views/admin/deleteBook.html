@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../resources/static/css/admin/editBook.css" th:href="@{/resources/static/css/admin/editBook.css}">
+    <link rel="stylesheet" href="../resources/static/css/admin/grid.css" th:href="@{/resources/static/css/admin/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitaby pozmak | LiberAdmin</title>
+</head>
+
+<body>
+<div class="container">
+
+    <header th:replace="admin/fragments :: header"></header>
+
+    <main>
+        <h1 style="margin-top: 10px;text-align: center;">Kitaby pozmak</h1>
+        <div style="display: flex;flex-direction:column;margin-top:8px;align-items:center;">
+            <div class="img">
+                <img th:src="@{/resources/static/img/{path}(path=${book.getImgpath()})}" width="100px" alt="">
+            </div>
+            <form th:action="@{/admin/books/delete/{id}(id=${book.getId()})}" th:method="POST" method="POST" th:object="${book}">
+                <p>Ady: <span th:text="${book.getTitle()}"></span></p>
+
+                <p>Awtoryň ady(1): <span th:text="${authorDAO.get(book.getAuthor1()).getTkmName()}"></span></p>
+                <p th:if="${book.getAuthor2() != 0}">Awtoryň ady(2): <span th:text="${authorDAO.get(book.getAuthor2()).getTkmName()}"></span></p>
+                <p th:if="${book.getAuthor3() != 0}">Awtoryň ady(3): <span th:text="${authorDAO.get(book.getAuthor3()).getTkmName()}"></span></p>
+
+                <p>Žanry(1): <span th:text="${genreDAO.get(book.getGenre1()).getTkmName()}"></span></p>
+                <p th:if="${book.getGenre2() != 0}">Žanry(2): <span th:text="${genreDAO.get(book.getGenre2()).getTkmName()}"></span></p>
+                <p th:if="${book.getGenre3() != 0}">Žanry(3): <span th:text="${genreDAO.get(book.getGenre3()).getTkmName()}"></span></p>
+
+                <p>Neşir ediji: <span th:text="${publisherDAO.get(book.getPublisher()).getName()}"></span></p>
+                <p>Ýyly: <span th:text="${book.getYear()}"></span></p>
+                <p>ISBN: <span th:text="${book.getIsbn()}"></span></p>
+                <br>
+                <button type="submit" style="background-color:red;">Pozmak</button>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+
+</html>

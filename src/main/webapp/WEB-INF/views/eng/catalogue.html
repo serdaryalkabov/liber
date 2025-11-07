@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All genres and categories | Liber</title>
+    <link rel="stylesheet" media="all" href="../resources/static/css/searchStyle.css" th:href="@{/resources/static/css/categoryStyle.css}">
+    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div onclick="hideLogWin()" class="dark" id="dark"></div>
+
+<div th:replace="eng/fragments :: langs"></div>
+
+<div th:replace="eng/fragments :: mb-menu"></div>
+
+<div th:replace="eng/fragments :: catalogue"></div>
+
+<div th:replace="eng/fragments :: header"></div>
+<main>
+    <h1 class="title">
+        All genres and categories
+    </h1>
+    <hr>
+    <br>
+    <div class="row">
+        <div class="categ col-6 col-sm-6 col-md-4 col-lg-3 col-xl-3">
+            <ul>
+                <li>Simple
+                </li>
+                <li><a th:href="@{/eng/genre/1}">Fantasy</a></li>
+                <li><a th:href="@{/eng/genre/3}">Detective</a></li>
+                <li><a th:href="@{/eng/genre/4}">Thriller</a></li>
+                <li><a th:href="@{/eng/genre/5}">Fiction</a></li>
+                <li><a th:href="@{/eng/genre/6}">Love stories</a></li>
+                <li><a th:href="@{/eng/genre/7}">Adventures</a></li>
+            </ul>
+        </div>
+        <div class="categ col-6 col-sm-6 col-md-4 col-lg-3 col-xl-3">
+            <ul>
+                <li>Sport and health
+                </li>
+                <li><a th:href="@{/eng/genre/13}">Medicine and health</a></li>
+                <li><a th:href="@{/eng/genre/14}">Sport</a></li>
+            </ul>
+        </div>
+        <div class="categ col-6 col-sm-6 col-md-4 col-lg-3 col-xl-3">
+            <ul>
+                <li>For children
+                </li>
+                <li><a th:href="@{/eng/genre/18}">Fairytale</a></li>
+                <li><a th:href="@{/eng/genre/19}">For teenagers</a></li>
+                <li><a th:href="@{/eng/genre/20}">School books</a></li>
+            </ul>
+        </div>
+        <div class="categ col-6 col-sm-6 col-md-4 col-lg-3 col-xl-3">
+            <ul>
+                <li>Education
+                </li>
+                <li><a th:href="@{/eng/genre/24}">Scientific literature</a></li>
+                <li><a th:href="@{/eng/genre/25}">Economics</a></li>
+                <li><a th:href="@{/eng/genre/26}">Business</a></li>
+                <li><a th:href="@{/eng/genre/27}">Culture</a></li>
+            </ul>
+        </div>
+        <div class="categ col-6 col-sm-6 col-md-4 col-lg-3 col-xl-3">
+            <ul>
+                <li>History
+                </li>
+                <li><a th:href="@{/eng/genre/8}">Biography</a></li>
+                <li><a th:href="@{/eng/genre/9}">Historical literature</a></li>
+                <li><a th:href="@{/eng/genre/10}">Hisorical fiction</a></li>
+                <li><a th:href="@{/eng/genre/11}">Historical detective</a></li>
+                <li><a th:href="@{/eng/genre/12}">About war</a></li>
+            </ul>
+        </div>
+        <div class="categ col-6 col-sm-6 col-md-4 col-lg-3 col-xl-3">
+            <ul>
+                <li>Psychology
+                </li>
+                <li><a th:href="@{/eng/genre/15}">Psychology</a></li>
+                <li><a th:href="@{/eng/genre/16}">Self-development</a></li>
+                <li><a th:href="@{/eng/genre/17}">Religion and mind</a></li>
+            </ul>
+        </div>
+        <div class="categ col-6 col-sm-6 col-md-4 col-lg-3 col-xl-3">
+            <ul>
+                <li>For parents
+                </li>
+                <li><a th:href="@{/eng/genre/21}">Upbringing children</a></li>
+                <li><a th:href="@{/eng/genre/22}">Child psychology</a></li>
+                <li><a th:href="@{/eng/genre/23}">Child's health</a></li>
+            </ul>
+        </div>
+        <div class="categ col-6 col-sm-6 col-md-4 col-lg-3 col-xl-3">
+            <ul>
+                <li>Economy
+                </li>
+                <li><a th:href="@{/eng/genre/28}">House economy</a></li>
+                <li><a th:href="@{/eng/genre/29}">Cookery</a></li>
+                <li><a th:href="@{/eng/genre/30}">Hobby</a></li>
+                <li><a th:href="@{/eng/genre/31}">Pets</a></li>
+            </ul>
+        </div>
+    </div>
+</main>
+
+<div th:replace="eng/fragments :: footer"></div>
+<div th:replace="eng/fragments :: scripts"></div>
+</body>
+
+</html>

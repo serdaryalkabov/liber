@@ -1,0 +1,1 @@
+INSERT INTO genres (`tkmName`, `engName`, `ruName`) VALUES ('Fentezi', 'Fantasy', 'Фэнтези')

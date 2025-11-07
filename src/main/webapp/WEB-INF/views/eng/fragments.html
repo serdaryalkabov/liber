@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" media="all" href="../resources/static/css/eng/bookStyle.css" th:href="@{/resources/static/css/eng/bookStyle.css}">
+    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">
+    <title>Document</title>
+</head>
+<body>
+
+<header>
+    <div class="upperside"  th:fragment="header">
+        <div class="logo col-8 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+            <a th:href="@{/eng}">
+                <img th:src="@{/resources/static/img/tkm/logo.png}" src="../resources/static/img/tkm/logo.png">
+            </a>
+        </div>
+        <div class="search-bar col-md-7 col-lg-7 col-xl-9">
+            <form th:action="@{/eng/search}" method="POST">
+                <input type="text" name="searchWord" id="search" placeholder="Enter book's title">
+                <input type="hidden" name="orderF" value="id">
+                <input type="hidden" name="order" value="DESC">
+                <input type="hidden" name="tkm" value="on">
+                <input type="hidden" name="eng" value="on">
+                <input type="hidden" name="ru" value="on">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <!--        <div class="end-section">-->
+        <!--            <a onclick="showLogWin()">Girmek</a>-->
+        <!--        </div>-->
+        <div class="burger" onclick="showMbMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+    <div class="belowside">
+        <nav>
+            <ul class="subheader-list">
+                <li><a th:href="@{/eng/language/1}">Turkmen</a></li>
+                <li><a th:href="@{/eng/language/2}">English</a></li>
+                <li><a th:href="@{/eng/language/3}">Russian</a></li>
+                <li><a th:href="@{/eng/genre/1}">Fantasy</a></li>
+                <li><a th:href="@{/eng/genre/2}">World literature</a></li>
+                <li class="wOline"><a onclick="showCats()">Other <img id="menu-arrow"
+                                                                      style="display:inline;height:10px;width: 10px;" th:src="@{/resources/static/img/tkm/icon/arrow-down.png}"
+                                                                      src="../resources/static/img/tkm/icon/arrow-down.png"
+                                                                      alt=""></a>
+                </li>
+                <li class="wOline"><a onclick="showLangs()">
+                    <img style="display:inline;height:22px;width: 22px;margin-bottom: -5.5px;border-radius: 12px;"
+                         th:src="@{/resources/static/img/tkm/icon/great-britain.png}"
+                         src="../resources/static/img/tkm/icon/great-britain.png" alt="">
+                    <img id="menu-arrow2" style="display:inline;height:10px;width: 10px;"
+                         th:src="@{/resources/static/img/tkm/icon/arrow-down.png}"
+                         src="../resources/static/img/tkm/icon/arrow-down.png" alt="">
+                </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <div class="mb-search-bar">
+        <form th:action="@{/eng/search}" method="POST">
+            <input type="text" placeholder="Enter book's title" name="searchWord">
+            <input type="hidden" name="orderF" value="id">
+            <input type="hidden" name="order" value="DESC">
+            <input type="hidden" name="tkm" value="on">
+            <input type="hidden" name="eng" value="on">
+            <input type="hidden" name="ru" value="on">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</header>
+
+<div th:fragment="langs" id="langs" style="left:603px">
+    <a th:href="@{/tkm}"><img th:src="@{/resources/static/img/tkm/icon/turkmen.png}" src="../resources/static/img/tkm/icon/turkmen.png" alt="eng"></a>
+    <a th:href="@{/ru}"><img th:src="@{/resources/static/img/tkm/icon/russian.png}" src="../resources/img/static/tkm/icon/russian.png" alt="rus"></a>
+</div>
+
+
+<div th:fragment="footer">
+    <hr class="beforeFooterHR">
+    <footer>
+        <div class="fwrapper">
+            <div class="flogo">
+                <img src="../resources/static/img/tkm/logo.png" th:src="@{/resources/static/img/tkm/logo.png}" alt="">
+            </div>
+            <div class="row">
+                <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+                    <ul>
+                        <li>Categories</li>
+                        <li><a th:href="@{/eng/language/1}">Turkmen</a></li>
+                        <li><a th:href="@{/eng/language/2}">English</a></li>
+                        <li><a th:href="@{/eng/language/3}">Russian</a></li>
+                        <li><a th:href="@{/eng/genre/1}">Fantasy</a></li>
+                        <li><a th:href="@{/eng/genre/2}">World literature</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+                    <ul>
+                        <li>Authors</li>
+                        <li><a th:href="@{/eng/author/1}">George Orwell</a></li>
+                        <li><a th:href="@{/eng/author/2}">J. D. Salinger</a></li>
+                        <li><a th:href="@{/eng/author/3}">J. K. Rowling</a></li>
+                        <li><a th:href="@{/eng/author/4}">John R. R. Talkien</a></li>
+                        <li><a th:href="@{/eng/author/5}">Charles Dickens</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-6">
+                    <article>
+                        <br>
+                        Liber - an online library which satisfies the standarts of the modern design and available in three languages. Here you may download not only products of turkmen national literature, but also works of iconic representatives of world literature such as George Orwell, Ernest Hemingway, Charles Dickens and others in Turkmen, English or Russian languages in EPUB, PDF or FB2 formats.</article>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div style="margin-top:14px;text-align: center;">© Liber. All rights are reserved</div>
+    </footer>
+</div>
+
+
+<!--<div th:fragment="login-window" class="login-window" id="login-window">-->
+<!--    <h2>Girmek</h2>-->
+<!--    <form action="">-->
+<!--        <input required name="email" type="email" placeholder="E-Poçta">-->
+<!--        <input required name="password" type="password" placeholder="Açarsöz">-->
+<!--        <button type="submit">Gir</button>-->
+<!--    </form>-->
+<!--    <article style="text-align: center;margin-top: 4px;">Ýa-da <a style=" color:#0047FA;" href="#">agza boluň</a>-->
+<!--    </article>-->
+<!--</div>-->
+
+<div th:fragment="scripts">
+    <script src="../resources/static/js/script.js}" th:src="@{/resources/static/js/script.js}"></script>
+    <script src="../resources/static/js/custom-option.js}" th:src="@{/resources/static/js/custom-option.js}"></script>
+    <script src="../resources/static/js/validatorEng.js}" th:src="@{/resources/static/js/validatorTm.js}"></script>
+</div>
+
+<div th:fragment="mb-menu" class="mb-menu" id="mb-menu">
+    <ul>
+        <li><a th:href="@{/eng/language/1}">Turkmen</a></li>
+        <li><a th:href="@{/eng/language/2}">English</a></li>
+        <li><a th:href="@{/eng/language/3}">Russian</a></li>
+        <li><a th:href="@{/eng/genre/1}">Fantasy</a></li>
+        <li><a th:href="@{/eng/genre/2}">World literature</a></li>
+        <li><a th:href="@{/eng/catalogue}">Other</a></li>
+    </ul>
+    <div class="lang-sec">
+        <a th:href="@{/tkm}" >
+            <img th:src="@{/resources/static/img/tkm/icon/turkmen.png}" src="../resources/static/img/tkm/icon/turkmen.png" alt="">
+        </a>
+        <a href="#" class="active">
+            <img th:src="@{/resources/static/img/tkm/icon/great-britain.png}" src="../resources/static/img/tkm/icon/great-britain.png" alt="">
+        </a>
+        <a th:href="@{/ru}">
+            <img th:src="@{/resources/static/img/tkm/icon/russian.png}" src="../resources/static/img/tkm/icon/russian.png" alt="">
+        </a>
+    </div>
+</div>
+<div th:fragment="catalogue" class="catalogue row" id="catalogue">
+    <!-- <div class="row"> -->
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Simple
+            </li>
+            <li><a th:href="@{/eng/genre/1}">Fantasy</a></li>
+            <li><a th:href="@{/eng/genre/3}">Detective</a></li>
+            <li><a th:href="@{/eng/genre/4}">Thriller</a></li>
+            <li><a th:href="@{/eng/genre/5}">Fiction</a></li>
+            <li><a th:href="@{/eng/genre/6}">Love stories</a></li>
+            <li><a th:href="@{/eng/genre/7}">Adventures</a></li>
+        </ul>
+        <!-- </div> -->
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Sport and health
+            </li>
+            <li><a th:href="@{/eng/genre/13}">Medicine and health</a></li>
+            <li><a th:href="@{/eng/genre/14}">Sport</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>For children
+            </li>
+            <li><a th:href="@{/eng/genre/18}">Fairytale</a></li>
+            <li><a th:href="@{/eng/genre/19}">For teenagers</a></li>
+            <li><a th:href="@{/eng/genre/20}">School books</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Education
+            </li>
+            <li><a th:href="@{/eng/genre/24}">Scientific literature</a></li>
+            <li><a th:href="@{/eng/genre/25}">Economics</a></li>
+            <li><a th:href="@{/eng/genre/26}">Business</a></li>
+            <li><a th:href="@{/eng/genre/27}">Culture</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>History
+            </li>
+            <li><a th:href="@{/eng/genre/8}">Biography</a></li>
+            <li><a th:href="@{/eng/genre/9}">Historical literature</a></li>
+            <li><a th:href="@{/eng/genre/10}">Hisorical fiction</a></li>
+            <li><a th:href="@{/eng/genre/11}">Historical detective</a></li>
+            <li><a th:href="@{/eng/genre/12}">About war</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Psychology
+            </li>
+            <li><a th:href="@{/eng/genre/15}">Psychology</a></li>
+            <li><a th:href="@{/eng/genre/16}">Self-development</a></li>
+            <li><a th:href="@{/eng/genre/17}">Religion and mind</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>For parents
+            </li>
+            <li><a th:href="@{/eng/genre/21}">Upbringing children</a></li>
+            <li><a th:href="@{/eng/genre/22}">Child psychology</a></li>
+            <li><a th:href="@{/eng/genre/23}">Child's health</a></li>
+        </ul>
+    </div>
+    <div class="category col-md-4 col-lg-3 col-xl-3">
+        <ul>
+            <li>Economy
+            </li>
+            <li><a th:href="@{/eng/genre/28}">House economy</a></li>
+            <li><a th:href="@{/eng/genre/29}">Cookery</a></li>
+            <li><a th:href="@{/eng/genre/30}">Hobby</a></li>
+            <li><a th:href="@{/eng/genre/31}">Pets</a></li>
+        </ul>
+    </div>
+</div>
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+<!--<!doctype html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport"-->
+<!--          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">-->
+<!--    <meta http-equiv="X-UA-Compatible" content="ie=edge">-->
+<!--    <link rel="stylesheet" media="all" href="../resources/static/css/eng/bookStyle.css" th:href="@{/resources/static/css/eng/bookStyle.css}">-->
+<!--    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">-->
+<!--    <title>Document</title>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<header>-->
+<!--    <div class="upperside"  th:fragment="header">-->
+<!--        <div class="logo col-8 col-sm-4 col-md-3 col-lg-3 col-xl-2">-->
+<!--            <img th:src="@{/resources/static/img/eng/logo.png}" src="../resources/static/img/eng/logo.png">-->
+<!--        </div>-->
+<!--        <div class="search-bar col-md-7 col-lg-7 col-xl-9">-->
+<!--            <form action="">-->
+<!--                <input type="text" name="search" id="search" placeholder="Enter book's title">-->
+<!--                <button type="submit">Search</button>-->
+<!--            </form>-->
+<!--        </div>-->
+<!--&lt;!&ndash;        <div class="end-section">&ndash;&gt;-->
+<!--&lt;!&ndash;            <a onclick="showLogWin()">Login</a>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--        <div class="burger" onclick="showMbMenu()">-->
+<!--            <div></div>-->
+<!--            <div></div>-->
+<!--            <div></div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="belowside">-->
+<!--        <nav>-->
+<!--            <ul class="subheader-list">-->
+<!--                <li><a href="">New</a></li>-->
+<!--                <li><a href="">Popular</a></li>-->
+<!--                <li><a href="">Turkmen</a></li>-->
+<!--                <li><a href="">English</a></li>-->
+<!--                <li><a href="">Russian</a></li>-->
+<!--                <li class="wOline"><a onclick="showCats()">Other <img id="menu-arrow"-->
+<!--                                                                      style="display:inline;height:10px;width: 10px;" th:src="@{/resources/static/img/eng/icon/arrow-down.png}"-->
+<!--                                                                      src="../resources/static/img/eng/icon/arrow-down.png"-->
+<!--                                                                      alt=""></a>-->
+<!--                </li>-->
+<!--                <li class="wOline"><a onclick="showLangs()">-->
+<!--                    <img style="display:inline;height:22px;width: 22px;margin-bottom: -5.5px;border-radius: 12px;"-->
+<!--                         th:src="@{/resources/static/img/eng/icon/great-britain.png}"-->
+<!--                         src="../resources/static/img/eng/icon/great-britain.png" alt="">-->
+<!--                    <img id="menu-arrow2" style="display:inline;height:10px;width: 10px;"-->
+<!--                         th:src="@{/resources/static/img/eng/icon/arrow-down.png}"-->
+<!--                         src="../resources/static/img/eng/icon/arrow-down.png" alt="">-->
+<!--                </a>-->
+<!--                </li>-->
+<!--            </ul>-->
+<!--        </nav>-->
+<!--    </div>-->
+<!--    <div class="mb-search-bar">-->
+<!--        <form action="">-->
+<!--            <input type="text" placeholder="Search">-->
+<!--            <button type="submit">Search</button>-->
+<!--        </form>-->
+<!--    </div>-->
+<!--</header>-->
+
+<!--<div th:fragment="langs" id="langs">-->
+<!--    <a href="#tkm"><img th:src="@{/resources/static/img/eng/icon/turkmen.png}" src="../resources/static/img/eng/icon/turkmen.png" alt="eng"></a>-->
+<!--    <a href="#rus"><img th:src="@{/resources/static/img/eng/icon/russian.png}" src="../resources/img/static/eng/icon/russian.png" alt="rus"></a>-->
+<!--</div>-->
+
+
+<!--<div th:fragment="footer">-->
+<!--    <hr class="beforeFooterHR">-->
+<!--    <footer>-->
+<!--        <div class="fwrapper">-->
+<!--            <div class="flogo">-->
+<!--                <img src="../resources/static/img/eng/logo.png" th:src="@{/resources/static/img/eng/logo.png}" alt="">-->
+<!--            </div>-->
+<!--            <div class="row">-->
+<!--                <div class="col-6 col-sm-6 col-md-4 col-lg-3">-->
+<!--                    <ul>-->
+<!--                        <li>Kategoriýalar</li>-->
+<!--                        <li><a href="">Ylmy edebiýat</a></li>-->
+<!--                        <li><a href="">Fantastika</a></li>-->
+<!--                        <li><a href="">Söýgi romanlary</a></li>-->
+<!--                        <li><a href="">Başdan geçirmeler</a></li>-->
+<!--                        <li><a href="">Biznes</a></li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+<!--                <div class="col-6 col-sm-6 col-md-4 col-lg-3">-->
+<!--                    <ul>-->
+<!--                        <li>Kategoriýalar</li>-->
+<!--                        <li><a href="">Ylmy edebiýat</a></li>-->
+<!--                        <li><a href="">Fantastika</a></li>-->
+<!--                        <li><a href="">Söýgi romanlary</a></li>-->
+<!--                        <li><a href="">Başdan geçirmeler</a></li>-->
+<!--                        <li><a href="">Biznes</a></li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+<!--                <div class="col-12 col-sm-6 col-md-4 col-lg-6">-->
+<!--                    <article>-->
+<!--                        <br>-->
+<!--                        Liber - an online library which satisfies the standarts of the modern design and available in three languages. Here you may download not only products of turkmen national literature, but also works of iconic representatives of world literature such as George Orwell, Ernest Hemingway, Charles Dickens and others in Turkmen, English or Russian languages in EPUB, PDF or FB2 formats.-->
+<!--                    </article>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <hr>-->
+<!--        <div style="margin-top:14px;text-align: center;">© Liber. Ähli hukuklar goragly</div>-->
+<!--    </footer>-->
+<!--</div>-->
+
+
+<!--<div th:fragment="login-window" class="login-window" id="login-window">-->
+<!--    <h2>Login</h2>-->
+<!--    <form action="">-->
+<!--        <input required name="email" type="email" placeholder="E-Mail">-->
+<!--        <input required name="password" type="password" placeholder="Password">-->
+<!--        <button type="submit">Login</button>-->
+<!--    </form>-->
+<!--    <article style="text-align: center;margin-top: 4px;">Or <a style=" color:#0047FA;" href="#">sign up</a>-->
+<!--    </article>-->
+<!--</div>-->
+
+<!--<div th:fragment="scripts">-->
+<!--    <script src="../resources/static/js/script.js}" th:src="@{/resources/static/js/script.js}"></script>-->
+<!--    <script src="../resources/static/js/custom-option.js}" th:src="@{/resources/static/js/custom-option.js}"></script>-->
+<!--    <script src="../resources/static/js/validatorEng.js}" th:src="@{/resources/static/js/validatorEng.js}"></script>-->
+<!--</div>-->
+
+<!--<div th:fragment="mb-menu" class="mb-menu" id="mb-menu">-->
+<!--    <ul>-->
+<!--        <li><a href="">New</a></li>-->
+<!--        <li><a href="">Popular</a></li>-->
+<!--        <li><a href="">Turkmen</a></li>-->
+<!--        <li><a href="">English</a></li>-->
+<!--        <li><a href="">Russian</a></li>-->
+<!--        <li><a href="#">Other</a></li>-->
+<!--    </ul>-->
+<!--    <div class="lang-sec">-->
+<!--        <a href="#tm">-->
+<!--            <img th:src="@{/resources/static/img/eng/icon/turkmen.png}" src="../resources/static/img/eng/icon/turkmen.png" alt="">-->
+<!--        </a>-->
+<!--        <a href="#eng" class="active">-->
+<!--            <img th:src="@{/resources/static/img/eng/icon/great-britain.png}" src="../resources/static/img/eng/icon/great-britain.png" alt="">-->
+<!--        </a>-->
+<!--        <a href="#rus">-->
+<!--            <img th:src="@{/resources/static/img/eng/icon/russian.png}" src="../resources/static/img/eng/icon/russian.png" alt="">-->
+<!--        </a>-->
+<!--    </div>-->
+<!--</div>-->
+<!--<div th:fragment="catalogue" class="catalogue row" id="catalogue">-->
+<!--    &lt;!&ndash; <div class="row"> &ndash;&gt;-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Simple-->
+<!--            </li>-->
+<!--            <li><a href="#">Fantasy</a></li>-->
+<!--            <li><a href="#">Detective</a></li>-->
+<!--            <li><a href="#">Thriller</a></li>-->
+<!--            <li><a href="#">Fiction</a></li>-->
+<!--            <li><a href="#">Love story</a></li>-->
+<!--            <li><a href="#">Adventure</a></li>-->
+<!--        </ul>-->
+<!--        &lt;!&ndash; </div> &ndash;&gt;-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Sport and health-->
+<!--            </li>-->
+<!--            <li><a href="#">Medicine and health</a></li>-->
+<!--            <li><a href="#">Sport</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>For children-->
+<!--            </li>-->
+<!--            <li><a href="#">Foreign</a></li>-->
+<!--            <li><a href="#">Fairytale</a></li>-->
+<!--            <li><a href="#">Books</a></li>-->
+<!--            <li><a href="#">For adults</a></li>-->
+<!--            <li><a href="#">School books</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Education-->
+<!--            </li>-->
+<!--            <li><a href="#">Scientific literature</a></li>-->
+<!--            <li><a href="#">Educational books</a></li>-->
+<!--            <li><a href="#">Economics</a></li>-->
+<!--            <li><a href="#">Businesss</a></li>-->
+<!--            <li><a href="#">Culture</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>History-->
+<!--            </li>-->
+<!--            <li><a href="#">Biography</a></li>-->
+<!--            <li><a href="#">Historical literature</a></li>-->
+<!--            <li><a href="#">Historical fiction</a></li>-->
+<!--            <li><a href="#">Historical detective</a></li>-->
+<!--            <li><a href="#">About war</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Psychology-->
+<!--            </li>-->
+<!--            <li><a href="#">Psychology books</a></li>-->
+<!--            <li><a href="#">Self-development</a></li>-->
+<!--            <li><a href="#">Religion and mind</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>For parents-->
+<!--            </li>-->
+<!--            <li><a href="#">Upbringing children</a></li>-->
+<!--            <li><a href="#">Child psychology</a></li>-->
+<!--            <li><a href="#">Child's health</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--    <div class="category col-md-4 col-lg-3 col-xl-3">-->
+<!--        <ul>-->
+<!--            <li>Economy-->
+<!--            </li>-->
+<!--            <li><a href="#">House economy</a></li>-->
+<!--            <li><a href="#">Cookery</a></li>-->
+<!--            <li><a href="#">Hobby</a></li>-->
+<!--            <li><a href="#">Pets</a></li>-->
+<!--        </ul>-->
+<!--    </div>-->
+<!--</div>-->
+
+
+
+
+<!--</body>-->
+<!--</html>-->

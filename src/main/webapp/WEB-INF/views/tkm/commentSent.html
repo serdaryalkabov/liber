@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teswir ugradyldy | Liber</title>
+    <link rel="stylesheet" media="all" href="../resources/static/css/bookStyle.css" th:href="@{/resources/static/css/bookStyle.css}">
+    <link rel="stylesheet" href="../resources/static/css/grid.css" th:href="@{/resources/static/css/grid.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div onclick="hideLogWin();hideDltWin();" class="dark" id="dark"></div>
+
+<div th:replace="tkm/fragments :: langs"></div>
+
+<div th:replace="tkm/fragments :: login-window"></div>
+
+<div th:replace="tkm/fragments :: mb-menu"></div>
+
+<div th:replace="tkm/fragments :: catalogue"></div>
+
+<div th:replace="tkm/fragments :: header"></div>
+
+
+<main>
+    <div class="success-message">Siziň teswiriňiz üstünlikli sanawa goşuldy. Moderator ony göz geçireninden soňra ol
+        sahypa goşular</div>
+    <div class="comm-sec">
+        <div class="comm">
+            <div class="profile-info">
+                <div class="gradient">
+                    <div class="img">
+                        <img src="../resources/static/img/tkm/icon/user.png" th:src="@{/resources/static/img/tkm/icon/user.png}" alt="">
+                    </div>
+                </div>
+                <div style="padding: 0 8px;" th:text="${comment.getFname() + ' ' + comment.getSname()}"></div>
+            </div>
+            <div class="comm-text">
+                <article th:text="${comment.getComm()}">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Debitis necessitatibus beatae
+                    ullam! Culpa cum rem tenetur illo beatae quae, blanditiis omnis, sint delectus odit vel
+                    sequi molestias. Iure laborum consequatur quasi, consectetur dignissimos provident esse non
+                    dolorum ipsum fuga totam sunt id. Ipsum incidunt repellat exercitationem fuga dolor
+                    temporibus eveniet sit? Commodi, cum natus. Repellendus eum, accusantium perferendis
+                    dignissimos possimus tempora quis id velit quod sequi facere enim distinctio illum porro
+                    blanditiis. Voluptates esse animi consectetur totam porro maiores quas quaerat sed, nihil
+                    voluptatibus libero iusto et necessitatibus cum nulla.</article>
+                <br>
+                <article th:text="${comment.getDt()}" style="color:grey;">
+
+                </article>
+            </div>
+        </div>
+    </div>
+    <a href="#" class="link-back">Yza geç</a>
+</main>
+
+
+<style>
+        .link-back {
+            padding: 10px;
+            background-color: #0047FA;
+            margin: 4px 0;
+            display: inline-block;
+            color: white;
+            font-weight: 500;
+            border-radius: 7px;
+            transition:4s;
+        }
+
+        .link-back:hover {
+            background-color:#0026bc;
+        }
+
+        .success-message {
+            background-color: rgba(74, 205, 74, .4);
+            padding: 8px;
+            border-radius: 7px;
+            text-align: center;
+            margin: 6px auto;
+        }
+    </style>
+
+<div th:replace="tkm/fragments :: footer"></div>
+<div th:replace="tkm/fragments :: scripts"></div>
+</body>
+
+</html>

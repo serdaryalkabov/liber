@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+main {
+    padding-bottom:12px;
+}
+
+body {
+    font-family: 'Montserrat';
+}
+
+a {
+    text-decoration: none;
+    color: currentColor;
+}
+
+header {
+    background-color: rgb(49, 48, 48);
+    border-radius: 0 0 14px 14px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+}
+
+header .logo img {
+    width: 200px;
+}
+
+.menu {
+    margin-left: 16px;
+}
+
+.menu li {
+    display: inline-block;
+    color: white;
+    margin: 0 4px;
+}
+
+.author img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.author {
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+}
+
+.author span {
+    margin-left: 8px;
+}
+
+.comment article {
+    padding: 12px;
+    margin: 6px 0;
+    background-color: rgb(235, 235, 235);
+    border-radius: 10px;
+}
+
+.img {
+    display: inline-block;
+}
+
+.author {
+    font-weight: 600;
+}
+
+.delete,
+.checked {
+    background-color: red;
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 8px 0;
+}
+
+svg {
+    margin-bottom: -5px;
+}
+
+.checked {
+    background-color: blue;
+
+}
+
+
+table {
+    margin: 14px 0;
+}
+
+table,
+th,
+td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: rgb(237, 237, 237);
+    text-align: left;
+    font-weight: 600;
+    padding: 8px;
+}
+
+tr>td {
+    border-top: 1px solid black;
+}
+
+tr:first-child>td {
+    border: none;
+}
+
+td {
+    padding: 8px;
+    /* border: 1px solid grey; */
+}
